@@ -1,0 +1,269 @@
+- generic [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e6] [cursor=pointer]: 
+        - generic [ref=e7] [cursor=pointer]:
+          - generic [ref=e8]: ع
+          - generic [ref=e9]:
+            - heading "أحمد محمد" [level=2] [ref=e10]
+            - paragraph [ref=e11]: الخامس - أ
+          - generic [ref=e12]: 
+      - paragraph [ref=e14]: الأربعاء، ٢٠ مايو ٢٠٢٦
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - heading "القائمة" [level=2] [ref=e17]
+      - button "" [ref=e18] [cursor=pointer]:
+        - generic [ref=e19]: 
+    - generic [ref=e20]:
+      - link " الرئيسية" [ref=e21] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e23]: 
+        - generic [ref=e24]: الرئيسية
+      - link " المواد" [ref=e25] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e27]: 
+        - generic [ref=e28]: المواد
+      - link " الجدول" [ref=e29] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e31]: 
+        - generic [ref=e32]: الجدول
+      - link " الواجبات" [ref=e33] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e35]: 
+        - generic [ref=e36]: الواجبات
+      - link " مراسلة الاستاذ" [ref=e37] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e39]: 
+        - generic [ref=e40]: مراسلة الاستاذ
+      - link " الإشعارات" [ref=e41] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e43]: 
+        - generic [ref=e44]: الإشعارات
+      - link " تسجيل خروج" [ref=e45] [cursor=pointer]:
+        - /url: ayman.html
+        - generic [ref=e47]: 
+        - generic [ref=e48]: تسجيل خروج
+  - generic [ref=e50]:
+    - generic [ref=e51]:
+      - generic [ref=e52]:
+        - heading " الصفوف المدرسية" [level=3] [ref=e53]:
+          - generic [ref=e54]: 
+          - text: الصفوف المدرسية
+        - generic [ref=e55]:
+          - generic [ref=e56] [cursor=pointer]:
+            - generic [ref=e59]: 
+            - heading "الرياضيات" [level=4] [ref=e60]
+            - paragraph [ref=e61]: أحمد سعيد
+          - generic [ref=e62] [cursor=pointer]:
+            - generic [ref=e65]: 
+            - heading "العلوم" [level=4] [ref=e66]
+            - paragraph [ref=e67]: خالد عمر
+          - generic [ref=e68] [cursor=pointer]:
+            - generic [ref=e71]: 
+            - heading "العربية" [level=4] [ref=e72]
+            - paragraph [ref=e73]: منى أحمد
+          - generic [ref=e74] [cursor=pointer]:
+            - generic [ref=e77]: 
+            - heading "الإنجليزية" [level=4] [ref=e78]
+            - paragraph [ref=e79]: سارة جون
+          - generic [ref=e80] [cursor=pointer]:
+            - generic [ref=e83]: 
+            - heading "التاريخ" [level=4] [ref=e84]
+            - paragraph [ref=e85]: علي محمد
+          - generic [ref=e86] [cursor=pointer]:
+            - generic [ref=e89]: 
+            - heading "الجغرافيا" [level=4] [ref=e90]
+            - paragraph [ref=e91]: فاطمة علي
+      - generic [ref=e92]:
+        - heading " جدول اليوم" [level=3] [ref=e93]:
+          - generic [ref=e94]: 
+          - text: جدول اليوم
+        - generic [ref=e95]:
+          - generic [ref=e97]:
+            - generic [ref=e98]:
+              - heading "الأربعاء" [level=4] [ref=e99]
+              - paragraph [ref=e100]: ٢٠ مايو ٢٠٢٦
+            - generic [ref=e101]:
+              - button "" [ref=e102] [cursor=pointer]:
+                - generic [ref=e103]: 
+              - button " عرض الأسبوع" [active] [ref=e104] [cursor=pointer]:
+                - generic [ref=e105]: 
+                - text: عرض الأسبوع
+              - button "" [ref=e106] [cursor=pointer]:
+                - generic [ref=e107]: 
+          - generic [ref=e108]:
+            - generic [ref=e109]:
+              - generic [ref=e110]: 8:00 - 8:45
+              - paragraph [ref=e112]: الرياضيات
+            - generic [ref=e113]:
+              - generic [ref=e114]: 9:00 - 9:45
+              - paragraph [ref=e116]: العربية
+            - generic [ref=e117]:
+              - generic [ref=e118]: 10:00 - 10:45
+              - paragraph [ref=e120]: الإنجليزية
+            - generic [ref=e121]:
+              - generic [ref=e122]: 11:00 - 11:45
+              - paragraph [ref=e124]: الجغرافيا
+    - generic [ref=e125]:
+      - generic [ref=e126]:
+        - heading " المهام اليومية" [level=3] [ref=e127]:
+          - generic [ref=e128]: 
+          - text: المهام اليومية
+        - generic [ref=e129]:
+          - generic [ref=e131]:
+            - textbox "أضف مهمة جديدة..." [ref=e132]
+            - combobox [ref=e133]:
+              - option "اليوم" [selected]
+              - option "بعد يوم"
+              - option "بعد يومين"
+              - option "بعد 3 أيام"
+              - option "بعد 4 أيام"
+              - option "بعد 5 أيام"
+              - option "بعد أسبوع"
+            - combobox [ref=e134]:
+              - option "واجب" [selected]
+              - option "اختبار"
+              - option "مشروع"
+              - option "أخرى"
+            - button "+ إضافة" [ref=e135] [cursor=pointer]:
+              - generic [ref=e136]: +
+              - text: إضافة
+          - generic [ref=e137]:
+            - button "الكل" [ref=e138] [cursor=pointer]
+            - button "واجبات" [ref=e139] [cursor=pointer]
+            - button "اختبارات" [ref=e140] [cursor=pointer]
+            - button "مشاريع" [ref=e141] [cursor=pointer]
+            - button "أخرى" [ref=e142] [cursor=pointer]
+          - generic [ref=e143]:
+            - generic [ref=e144]:
+              - generic [ref=e145] [cursor=pointer]: 
+              - generic [ref=e146]:
+                - paragraph [ref=e147]: حل تمارين الرياضيات ص 45-46
+                - paragraph [ref=e148]: اليوم
+              - generic [ref=e149]: واجب
+              - button "" [ref=e150] [cursor=pointer]:
+                - generic [ref=e151]: 
+            - generic [ref=e152]:
+              - generic [ref=e153] [cursor=pointer]: 
+              - generic [ref=e154]:
+                - paragraph [ref=e155]: اختبار العلوم يوم الأحد
+                - paragraph [ref=e156]: 18 مايو
+              - generic [ref=e157]: اختبار
+              - button "" [ref=e158] [cursor=pointer]:
+                - generic [ref=e159]: 
+            - generic [ref=e160]:
+              - generic [ref=e161] [cursor=pointer]: 
+              - generic [ref=e162]:
+                - paragraph [ref=e163]: مشروع الجغرافيا
+                - paragraph [ref=e164]: 20 مايو
+              - generic [ref=e165]: مشروع
+              - button "" [ref=e166] [cursor=pointer]:
+                - generic [ref=e167]: 
+            - generic [ref=e168]:
+              - generic [ref=e169] [cursor=pointer]: 
+              - generic [ref=e170]:
+                - paragraph [ref=e171]: قراءة قصة العربية
+                - paragraph [ref=e172]: اليوم
+              - generic [ref=e173]: واجب
+              - button "" [ref=e174] [cursor=pointer]:
+                - generic [ref=e175]: 
+            - generic [ref=e176]:
+              - generic [ref=e177] [cursor=pointer]: 
+              - generic [ref=e178]:
+                - paragraph [ref=e179]: مراجعة الإنجليزية
+                - paragraph [ref=e180]: 19 مايو
+              - generic [ref=e181]: اختبار
+              - button "" [ref=e182] [cursor=pointer]:
+                - generic [ref=e183]: 
+      - generic [ref=e184]:
+        - heading " الإشعارات" [level=3] [ref=e185]:
+          - generic [ref=e186]: 
+          - text: الإشعارات
+        - generic [ref=e187]:
+          - generic [ref=e188] [cursor=pointer]:
+            - generic [ref=e190]: 
+            - generic [ref=e191]:
+              - paragraph [ref=e192]: موعد اختبار الرياضيات
+              - paragraph [ref=e193]: الأحد القادم
+            - generic [ref=e194]: منذ ساعة
+          - generic [ref=e195] [cursor=pointer]:
+            - generic [ref=e197]: 
+            - generic [ref=e198]:
+              - paragraph [ref=e199]: واجب العلوم جاهز
+              - paragraph [ref=e200]: أسرع التسليم
+            - generic [ref=e201]: منذ ساعتين
+          - generic [ref=e202] [cursor=pointer]:
+            - generic [ref=e204]: 
+            - generic [ref=e205]:
+              - paragraph [ref=e206]: اجتماع أولياء الأمور
+              - paragraph [ref=e207]: غداً الساعة 10 صباحاً
+            - generic [ref=e208]: منذ 3 ساعات
+  - generic [ref=e210]:
+    - generic [ref=e211]:
+      - heading "جدول الأسبوع" [level=3] [ref=e212]
+      - button "" [ref=e213] [cursor=pointer]:
+        - generic [ref=e214]: 
+    - table [ref=e216]:
+      - rowgroup [ref=e217]:
+        - row "الحصة الأحد الاثنين الثلاثاء الأربعاء الخميس الجمعة السبت" [ref=e218]:
+          - columnheader "الحصة" [ref=e219]
+          - columnheader "الأحد" [ref=e220]
+          - columnheader "الاثنين" [ref=e221]
+          - columnheader "الثلاثاء" [ref=e222]
+          - columnheader "الأربعاء" [ref=e223]
+          - columnheader "الخميس" [ref=e224]
+          - columnheader "الجمعة" [ref=e225]
+          - columnheader "السبت" [ref=e226]
+      - rowgroup [ref=e227]:
+        - row "1 الرياضيات العربية التاريخ الرياضيات الإنجليزية عطلة عطلة" [ref=e228]:
+          - cell "1" [ref=e229]
+          - cell "الرياضيات" [ref=e230]
+          - cell "العربية" [ref=e231]
+          - cell "التاريخ" [ref=e232]
+          - cell "الرياضيات" [ref=e233]
+          - cell "الإنجليزية" [ref=e234]
+          - cell "عطلة" [ref=e235]
+          - cell "عطلة" [ref=e236]
+        - row "2 العلوم الإنجليزية الجغرافيا العلوم العربية عطلة عطلة" [ref=e237]:
+          - cell "2" [ref=e238]
+          - cell "العلوم" [ref=e239]
+          - cell "الإنجليزية" [ref=e240]
+          - cell "الجغرافيا" [ref=e241]
+          - cell "العلوم" [ref=e242]
+          - cell "العربية" [ref=e243]
+          - cell "عطلة" [ref=e244]
+          - cell "عطلة" [ref=e245]
+        - row "3 العربية الرياضيات العلوم التاريخ الرياضيات عطلة عطلة" [ref=e246]:
+          - cell "3" [ref=e247]
+          - cell "العربية" [ref=e248]
+          - cell "الرياضيات" [ref=e249]
+          - cell "العلوم" [ref=e250]
+          - cell "التاريخ" [ref=e251]
+          - cell "الرياضيات" [ref=e252]
+          - cell "عطلة" [ref=e253]
+          - cell "عطلة" [ref=e254]
+        - row "4 الإنجليزية العلوم الرياضيات العربية العلوم عطلة عطلة" [ref=e255]:
+          - cell "4" [ref=e256]
+          - cell "الإنجليزية" [ref=e257]
+          - cell "العلوم" [ref=e258]
+          - cell "الرياضيات" [ref=e259]
+          - cell "العربية" [ref=e260]
+          - cell "العلوم" [ref=e261]
+          - cell "عطلة" [ref=e262]
+          - cell "عطلة" [ref=e263]
+        - row "5 التاريخ الجغرافيا الإنجليزية الجغرافيا - عطلة عطلة" [ref=e264]:
+          - cell "5" [ref=e265]
+          - cell "التاريخ" [ref=e266]
+          - cell "الجغرافيا" [ref=e267]
+          - cell "الإنجليزية" [ref=e268]
+          - cell "الجغرافيا" [ref=e269]
+          - cell "-" [ref=e270]
+          - cell "عطلة" [ref=e271]
+          - cell "عطلة" [ref=e272]
+  - option "أحمد سعيد - الرياضيات" [selected]
+  - option "خالد عمر - العلوم"
+  - option "منى أحمد - العربية"
+  - option "سارة جون - الإنجليزية"
+  - option "علي محمد - التاريخ"
+  - option "فاطمة علي - الجغرافيا"

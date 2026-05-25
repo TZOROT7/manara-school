@@ -1,0 +1,99 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e6] [cursor=pointer]: 
+        - generic [ref=e7]:
+          - generic [ref=e8]: أ
+          - generic [ref=e9]:
+            - heading "أحمد سعيد" [level=2] [ref=e10]
+            - paragraph [ref=e11]: الرياضيات
+      - button "" [ref=e12] [cursor=pointer]:
+        - generic [ref=e13]: 
+  - generic [ref=e14]:
+    - generic [ref=e15]:
+      - heading "القائمة" [level=2] [ref=e16]
+      - button "" [ref=e17] [cursor=pointer]:
+        - generic [ref=e18]: 
+    - generic [ref=e19]:
+      - link " الرئيسية" [ref=e20] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e22]: 
+        - generic [ref=e23]: الرئيسية
+      - link " الطلاب" [ref=e24] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e26]: 
+        - generic [ref=e27]: الطلاب
+      - link " الدرجات" [ref=e28] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e30]: 
+        - generic [ref=e31]: الدرجات
+      - link " الغياب" [ref=e32] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e34]: 
+        - generic [ref=e35]: الغياب
+      - link " الملفات" [ref=e36] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e38]: 
+        - generic [ref=e39]: الملفات
+      - link " الجدول الأسبوعي" [ref=e40] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e42]: 
+        - generic [ref=e43]: الجدول الأسبوعي
+      - link " الواجبات" [ref=e44] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e46]: 
+        - generic [ref=e47]: الواجبات
+      - link " الإشعارات" [ref=e48] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e50]: 
+        - generic [ref=e51]: الإشعارات
+      - link " الإعدادات" [ref=e52] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e54]: 
+        - generic [ref=e55]: الإعدادات
+      - link " تسجيل خروج" [ref=e56] [cursor=pointer]:
+        - /url: ayman.html
+        - generic [ref=e58]: 
+        - generic [ref=e59]: تسجيل خروج
+  - generic [ref=e61]:
+    - generic [ref=e62]:
+      - generic [ref=e63]:
+        - generic [ref=e64]:
+          - generic [ref=e66]: 
+          - paragraph [ref=e67]: "24"
+          - paragraph [ref=e68]: عدد الطلاب
+        - generic [ref=e69]:
+          - generic [ref=e71]: 
+          - paragraph [ref=e72]: "4"
+          - paragraph [ref=e73]: حصص اليوم
+        - generic [ref=e74]:
+          - generic [ref=e76]: 
+          - paragraph [ref=e77]: "6"
+          - paragraph [ref=e78]: واجبات غير مصححة
+        - generic [ref=e79]:
+          - generic [ref=e81]: 
+          - paragraph [ref=e82]: "3"
+          - paragraph [ref=e83]: رسائل جديدة
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - heading " جدول اليوم" [level=3] [ref=e86]:
+            - generic [ref=e87]: 
+            - generic [ref=e88]: جدول اليوم
+          - generic [ref=e91]:
+            - generic [ref=e92]:
+              - heading "الخميس" [level=4] [ref=e93]
+              - paragraph [ref=e94]: 16 مايو 2026
+            - generic [ref=e95]:
+              - button "" [ref=e96] [cursor=pointer]:
+                - generic [ref=e97]: 
+              - button "" [ref=e98] [cursor=pointer]:
+                - generic [ref=e99]: 
+        - heading " آخر الواجبات" [level=3] [ref=e101]:
+          - generic [ref=e102]: 
+          - generic [ref=e103]: آخر الواجبات
+    - text:               
+  - option "جميع الصفوف" [selected]
+  - option "الصف الخامس - أ"
+  - option "الصف الخامس - ب"
+  - option "الصف السادس - أ"

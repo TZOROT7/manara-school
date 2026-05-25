@@ -1,0 +1,180 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e6] [cursor=pointer]: 
+        - generic [ref=e7]:
+          - generic [ref=e8]: أ
+          - generic [ref=e9]:
+            - heading "أحمد سعيد" [level=2] [ref=e10]
+            - paragraph [ref=e11]: الرياضيات
+      - button "" [ref=e12] [cursor=pointer]:
+        - generic [ref=e13]: 
+  - generic [ref=e14]:
+    - generic [ref=e15]:
+      - heading "القائمة" [level=2] [ref=e16]
+      - button "" [ref=e17] [cursor=pointer]:
+        - generic [ref=e18]: 
+    - generic [ref=e19]:
+      - link " الرئيسية" [ref=e20] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e22]: 
+        - generic [ref=e23]: الرئيسية
+      - link " الطلاب" [ref=e24] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e26]: 
+        - generic [ref=e27]: الطلاب
+      - link " الجدول الأسبوعي" [ref=e28] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e30]: 
+        - generic [ref=e31]: الجدول الأسبوعي
+      - link " الواجبات" [ref=e32] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e34]: 
+        - generic [ref=e35]: الواجبات
+      - link " الرسائل" [ref=e36] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e38]: 
+        - generic [ref=e39]: الرسائل
+      - link " الإشعارات" [ref=e40] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e42]: 
+        - generic [ref=e43]: الإشعارات
+      - link " الإعدادات" [ref=e44] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e46]: 
+        - generic [ref=e47]: الإعدادات
+      - link " تسجيل خروج" [ref=e48] [cursor=pointer]:
+        - /url: ayman.html
+        - generic [ref=e50]: 
+        - generic [ref=e51]: تسجيل خروج
+  - generic [ref=e53]:
+    - text:         
+    - generic [ref=e144]:
+      - heading " الطلاب" [level=3] [ref=e145]:
+        - generic [ref=e146]: 
+        - generic [ref=e147]: الطلاب
+      - generic [ref=e148]:
+        - generic [ref=e149]:
+          - textbox "بحث عن طالب..." [ref=e150]
+          - combobox [ref=e151]:
+            - option "الكل" [selected]
+            - option "الصف الخامس - أ"
+            - option "الصف الخامس - ب"
+            - option "الصف السادس - أ"
+        - generic [ref=e152]:
+          - generic [ref=e153]:
+            - generic [ref=e154]: أ
+            - generic [ref=e155]:
+              - paragraph [ref=e156]: أحمد محمد
+              - paragraph [ref=e157]: الصف 5أ
+            - paragraph [ref=e161]: 95%
+            - generic [ref=e162]:
+              - paragraph [ref=e163]: "2"
+              - paragraph [ref=e164]: غياب
+            - button "" [ref=e165] [cursor=pointer]:
+              - generic [ref=e166]: 
+          - generic [ref=e167]:
+            - generic [ref=e168]: س
+            - generic [ref=e169]:
+              - paragraph [ref=e170]: سارة خالد
+              - paragraph [ref=e171]: الصف 5أ
+            - paragraph [ref=e175]: 88%
+            - generic [ref=e176]:
+              - paragraph [ref=e177]: "0"
+              - paragraph [ref=e178]: غياب
+            - button "" [ref=e179] [cursor=pointer]:
+              - generic [ref=e180]: 
+          - generic [ref=e181]:
+            - generic [ref=e182]: م
+            - generic [ref=e183]:
+              - paragraph [ref=e184]: محمد علي
+              - paragraph [ref=e185]: الصف 5أ
+            - paragraph [ref=e189]: 72%
+            - generic [ref=e190]:
+              - paragraph [ref=e191]: "4"
+              - paragraph [ref=e192]: غياب
+            - button "" [ref=e193] [cursor=pointer]:
+              - generic [ref=e194]: 
+          - generic [ref=e195]:
+            - generic [ref=e196]: ن
+            - generic [ref=e197]:
+              - paragraph [ref=e198]: نورة أحمد
+              - paragraph [ref=e199]: الصف 5ب
+            - paragraph [ref=e203]: 91%
+            - generic [ref=e204]:
+              - paragraph [ref=e205]: "1"
+              - paragraph [ref=e206]: غياب
+            - button "" [ref=e207] [cursor=pointer]:
+              - generic [ref=e208]: 
+          - generic [ref=e209]:
+            - generic [ref=e210]: ي
+            - generic [ref=e211]:
+              - paragraph [ref=e212]: يوسف عمر
+              - paragraph [ref=e213]: الصف 5ب
+            - paragraph [ref=e217]: 65%
+            - generic [ref=e218]:
+              - paragraph [ref=e219]: "5"
+              - paragraph [ref=e220]: غياب
+            - button "" [ref=e221] [cursor=pointer]:
+              - generic [ref=e222]: 
+          - generic [ref=e223]:
+            - generic [ref=e224]: ل
+            - generic [ref=e225]:
+              - paragraph [ref=e226]: لمى سامي
+              - paragraph [ref=e227]: الصف 5ب
+            - paragraph [ref=e231]: 97%
+            - generic [ref=e232]:
+              - paragraph [ref=e233]: "0"
+              - paragraph [ref=e234]: غياب
+            - button "" [ref=e235] [cursor=pointer]:
+              - generic [ref=e236]: 
+          - generic [ref=e237]:
+            - generic [ref=e238]: ع
+            - generic [ref=e239]:
+              - paragraph [ref=e240]: عبدالله فهد
+              - paragraph [ref=e241]: الصف 6أ
+            - paragraph [ref=e245]: 82%
+            - generic [ref=e246]:
+              - paragraph [ref=e247]: "3"
+              - paragraph [ref=e248]: غياب
+            - button "" [ref=e249] [cursor=pointer]:
+              - generic [ref=e250]: 
+          - generic [ref=e251]:
+            - generic [ref=e252]: ر
+            - generic [ref=e253]:
+              - paragraph [ref=e254]: رنا ناصر
+              - paragraph [ref=e255]: الصف 6أ
+            - paragraph [ref=e259]: 78%
+            - generic [ref=e260]:
+              - paragraph [ref=e261]: "2"
+              - paragraph [ref=e262]: غياب
+            - button "" [ref=e263] [cursor=pointer]:
+              - generic [ref=e264]: 
+          - generic [ref=e265]:
+            - generic [ref=e266]: ع
+            - generic [ref=e267]:
+              - paragraph [ref=e268]: عمر حسن
+              - paragraph [ref=e269]: الصف 6أ
+            - paragraph [ref=e273]: 93%
+            - generic [ref=e274]:
+              - paragraph [ref=e275]: "1"
+              - paragraph [ref=e276]: غياب
+            - button "" [ref=e277] [cursor=pointer]:
+              - generic [ref=e278]: 
+    - text:       
+  - generic [ref=e129]:
+    - generic [ref=e130]:
+      - heading "الجدول الأسبوعي" [level=3] [ref=e131]
+      - button "" [ref=e132] [cursor=pointer]:
+        - generic [ref=e133]: 
+    - table [ref=e134]:
+      - rowgroup [ref=e135]:
+        - row "الحصة الأحد الاثنين الثلاثاء الأربعاء الخميس" [ref=e136]:
+          - columnheader "الحصة" [ref=e137]
+          - columnheader "الأحد" [ref=e138]
+          - columnheader "الاثنين" [ref=e139]
+          - columnheader "الثلاثاء" [ref=e140]
+          - columnheader "الأربعاء" [ref=e141]
+          - columnheader "الخميس" [ref=e142]
+      - rowgroup

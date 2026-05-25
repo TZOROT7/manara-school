@@ -1,0 +1,135 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e6] [cursor=pointer]: 
+        - generic [ref=e7]:
+          - generic [ref=e8]: أ
+          - generic [ref=e9]:
+            - heading "أحمد سعيد" [level=2] [ref=e10]
+            - paragraph [ref=e11]: الرياضيات
+      - button "" [ref=e12] [cursor=pointer]:
+        - generic [ref=e13]: 
+  - generic [ref=e14]:
+    - generic [ref=e15]:
+      - heading "القائمة" [level=2] [ref=e16]
+      - button "" [ref=e17] [cursor=pointer]:
+        - generic [ref=e18]: 
+    - generic [ref=e19]:
+      - link " الرئيسية" [ref=e20] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e22]: 
+        - generic [ref=e23]: الرئيسية
+      - link " الطلاب" [ref=e24] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e26]: 
+        - generic [ref=e27]: الطلاب
+      - link " الجدول الأسبوعي" [ref=e28] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e30]: 
+        - generic [ref=e31]: الجدول الأسبوعي
+      - link " الواجبات" [ref=e32] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e34]: 
+        - generic [ref=e35]: الواجبات
+      - link " الرسائل" [ref=e36] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e38]: 
+        - generic [ref=e39]: الرسائل
+      - link " الإشعارات" [ref=e40] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e42]: 
+        - generic [ref=e43]: الإشعارات
+      - link " الإعدادات" [ref=e44] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e46]: 
+        - generic [ref=e47]: الإعدادات
+      - link " تسجيل خروج" [ref=e48] [cursor=pointer]:
+        - /url: ayman.html
+        - generic [ref=e50]: 
+        - generic [ref=e51]: تسجيل خروج
+  - generic [ref=e53]:
+    - generic [ref=e54]:
+      - generic [ref=e55]:
+        - generic [ref=e56]:
+          - generic [ref=e58]: 
+          - paragraph [ref=e59]: "24"
+          - paragraph [ref=e60]: عدد الطلاب
+        - generic [ref=e61]:
+          - generic [ref=e63]: 
+          - paragraph [ref=e64]: "4"
+          - paragraph [ref=e65]: حصص اليوم
+        - generic [ref=e66]:
+          - generic [ref=e68]: 
+          - paragraph [ref=e69]: "6"
+          - paragraph [ref=e70]: واجبات غير مصححة
+        - generic [ref=e71]:
+          - generic [ref=e73]: 
+          - paragraph [ref=e74]: "3"
+          - paragraph [ref=e75]: رسائل جديدة
+      - generic [ref=e76]:
+        - generic [ref=e77]:
+          - heading " جدول اليوم" [level=3] [ref=e78]:
+            - generic [ref=e79]: 
+            - generic [ref=e80]: جدول اليوم
+          - generic [ref=e81]:
+            - generic [ref=e82]:
+              - heading "الأربعاء" [level=4] [ref=e83]
+              - paragraph [ref=e84]: ٢٠ مايو ٢٠٢٦
+            - generic [ref=e85]:
+              - generic [ref=e86]:
+                - generic [ref=e87]: 8:00 - 8:45
+                - generic [ref=e88]:
+                  - paragraph [ref=e89]: فراغ
+                  - paragraph
+              - generic [ref=e90]:
+                - generic [ref=e91]: 9:00 - 9:45
+                - generic [ref=e92]:
+                  - paragraph [ref=e93]: الصف 5ب
+                  - paragraph [ref=e94]: الرياضيات
+              - generic [ref=e95]:
+                - generic [ref=e96]: 10:00 - 10:45
+                - generic [ref=e97]:
+                  - paragraph [ref=e98]: الصف 6أ
+                  - paragraph [ref=e99]: الرياضيات
+              - generic [ref=e100]:
+                - generic [ref=e101]: 11:00 - 11:45
+                - generic [ref=e102]:
+                  - paragraph [ref=e103]: الصف 5أ
+                  - paragraph [ref=e104]: الرياضيات
+        - generic [ref=e105]:
+          - heading " آخر الواجبات" [level=3] [ref=e106]:
+            - generic [ref=e107]: 
+            - generic [ref=e108]: آخر الواجبات
+          - generic [ref=e109]:
+            - generic [ref=e110]:
+              - generic [ref=e112]: 
+              - generic [ref=e113]:
+                - paragraph [ref=e114]: حل تمارين صفحة 45
+                - paragraph [ref=e115]: الصف 5أ - 15 مايو
+            - generic [ref=e116]:
+              - generic [ref=e118]: 
+              - generic [ref=e119]:
+                - paragraph [ref=e120]: مشروع النهايات
+                - paragraph [ref=e121]: الصف 6أ - 14 مايو
+            - generic [ref=e122]:
+              - generic [ref=e124]: 
+              - generic [ref=e125]:
+                - paragraph [ref=e126]: تمارين اضافية
+                - paragraph [ref=e127]: الصف 5ب - 13 مايو
+    - text:        
+  - generic [ref=e129]:
+    - generic [ref=e130]:
+      - heading "الجدول الأسبوعي" [level=3] [ref=e131]
+      - button "" [ref=e132] [cursor=pointer]:
+        - generic [ref=e133]: 
+    - table [ref=e134]:
+      - rowgroup [ref=e135]:
+        - row "الحصة الأحد الاثنين الثلاثاء الأربعاء الخميس" [ref=e136]:
+          - columnheader "الحصة" [ref=e137]
+          - columnheader "الأحد" [ref=e138]
+          - columnheader "الاثنين" [ref=e139]
+          - columnheader "الثلاثاء" [ref=e140]
+          - columnheader "الأربعاء" [ref=e141]
+          - columnheader "الخميس" [ref=e142]
+      - rowgroup

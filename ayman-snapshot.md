@@ -1,0 +1,36 @@
+- generic [ref=e21]:
+  - generic [ref=e22]:
+    - img "شعار منارة التعليم" [ref=e24]
+    - heading "منارة التعليم الذكي" [level=1] [ref=e25]
+    - paragraph [ref=e26]: نظام أتمتة المدارس في العراق
+  - generic [ref=e27]:
+    - generic [ref=e28]:
+      - button "طالب" [ref=e29] [cursor=pointer]:
+        - img [ref=e30]
+        - text: طالب
+      - button "استاذ" [ref=e32] [cursor=pointer]:
+        - img [ref=e33]
+        - text: استاذ
+      - button "ولي أمر" [ref=e35] [cursor=pointer]:
+        - img [ref=e36]
+        - text: ولي أمر
+      - button "مدير" [ref=e38] [cursor=pointer]:
+        - img [ref=e39]
+        - text: مدير
+    - generic [ref=e41]:
+      - heading "تسجيل دخول الطالب" [level=2] [ref=e42]
+      - paragraph [ref=e43]: أدخل بياناتك للوصول إلى حسابك
+    - generic [ref=e44]:
+      - generic [ref=e45]:
+        - generic [ref=e46]: اسم المستخدم
+        - textbox "أدخل اسم المستخدم..." [ref=e47]
+      - generic [ref=e48]:
+        - generic [ref=e49]: كلمة المرور
+        - textbox "أدخل كلمة المرور..." [ref=e50]
+      - generic [ref=e51]:
+        - generic [ref=e52] [cursor=pointer]:
+          - checkbox "تذكرني" [ref=e53]
+          - generic [ref=e54]: تذكرني
+        - link "نسيت كلمة المرور؟" [ref=e55] [cursor=pointer]:
+          - /url: "#"
+      - button "تسجيل الدخول" [ref=e56] [cursor=pointer]

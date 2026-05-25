@@ -1,0 +1,212 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e6] [cursor=pointer]: 
+        - generic [ref=e7] [cursor=pointer]:
+          - generic [ref=e8]: ع
+          - generic [ref=e9]:
+            - heading "أحمد محمد" [level=2] [ref=e10]
+            - paragraph [ref=e11]: الخامس - أ
+          - generic [ref=e12]: 
+      - paragraph [ref=e14]: الأربعاء، ٢٠ مايو ٢٠٢٦
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - heading "القائمة" [level=2] [ref=e17]
+      - button "" [ref=e18] [cursor=pointer]:
+        - generic [ref=e19]: 
+    - generic [ref=e20]:
+      - link " الرئيسية" [ref=e21] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e23]: 
+        - generic [ref=e24]: الرئيسية
+      - link " المواد" [ref=e25] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e27]: 
+        - generic [ref=e28]: المواد
+      - link " الجدول" [ref=e29] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e31]: 
+        - generic [ref=e32]: الجدول
+      - link " الواجبات" [ref=e33] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e35]: 
+        - generic [ref=e36]: الواجبات
+      - link " مراسلة الاستاذ" [ref=e37] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e39]: 
+        - generic [ref=e40]: مراسلة الاستاذ
+      - link " الإشعارات" [ref=e41] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e43]: 
+        - generic [ref=e44]: الإشعارات
+      - link " الإعدادات" [ref=e45] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e47]: 
+        - generic [ref=e48]: الإعدادات
+      - link " تسجيل خروج" [ref=e49] [cursor=pointer]:
+        - /url: ayman.html
+        - generic [ref=e51]: 
+        - generic [ref=e52]: تسجيل خروج
+  - generic [ref=e54]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - heading " الصفوف المدرسية" [level=3] [ref=e57]:
+          - generic [ref=e58]: 
+          - generic [ref=e59]: الصفوف المدرسية
+        - generic [ref=e60]:
+          - generic [ref=e61] [cursor=pointer]:
+            - generic [ref=e64]: 
+            - heading "الرياضيات" [level=4] [ref=e65]
+            - paragraph [ref=e66]: أحمد سعيد
+          - generic [ref=e67] [cursor=pointer]:
+            - generic [ref=e70]: 
+            - heading "العلوم" [level=4] [ref=e71]
+            - paragraph [ref=e72]: خالد عمر
+          - generic [ref=e73] [cursor=pointer]:
+            - generic [ref=e76]: 
+            - heading "العربية" [level=4] [ref=e77]
+            - paragraph [ref=e78]: منى أحمد
+          - generic [ref=e79] [cursor=pointer]:
+            - generic [ref=e82]: 
+            - heading "الإنجليزية" [level=4] [ref=e83]
+            - paragraph [ref=e84]: سارة جون
+          - generic [ref=e85] [cursor=pointer]:
+            - generic [ref=e88]: 
+            - heading "التاريخ" [level=4] [ref=e89]
+            - paragraph [ref=e90]: علي محمد
+          - generic [ref=e91] [cursor=pointer]:
+            - generic [ref=e94]: 
+            - heading "الجغرافيا" [level=4] [ref=e95]
+            - paragraph [ref=e96]: فاطمة علي
+      - generic [ref=e97]:
+        - heading " جدول اليوم" [level=3] [ref=e98]:
+          - generic [ref=e99]: 
+          - generic [ref=e100]: جدول اليوم
+        - generic [ref=e101]:
+          - generic [ref=e103]:
+            - generic [ref=e104]:
+              - heading "الأربعاء" [level=4] [ref=e105]
+              - paragraph [ref=e106]: ٢٠ مايو ٢٠٢٦
+            - generic [ref=e107]:
+              - button "" [ref=e108] [cursor=pointer]:
+                - generic [ref=e109]: 
+              - button " عرض الأسبوع" [ref=e110] [cursor=pointer]:
+                - generic [ref=e111]: 
+                - text: عرض الأسبوع
+              - button "" [ref=e112] [cursor=pointer]:
+                - generic [ref=e113]: 
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - generic [ref=e116]: 8:00 - 8:45
+              - paragraph [ref=e118]: الرياضيات
+            - generic [ref=e119]:
+              - generic [ref=e120]: 9:00 - 9:45
+              - paragraph [ref=e122]: العربية
+            - generic [ref=e123]:
+              - generic [ref=e124]: 10:00 - 10:45
+              - paragraph [ref=e126]: الإنجليزية
+            - generic [ref=e127]:
+              - generic [ref=e128]: 11:00 - 11:45
+              - paragraph [ref=e130]: الجغرافيا
+    - generic [ref=e131]:
+      - generic [ref=e132]:
+        - heading " المهام اليومية" [level=3] [ref=e133]:
+          - generic [ref=e134]: 
+          - generic [ref=e135]: المهام اليومية
+        - generic [ref=e136]:
+          - generic [ref=e138]:
+            - textbox "أضف مهمة جديدة..." [ref=e139]
+            - combobox [ref=e140]:
+              - option "اليوم" [selected]
+              - option "بعد يوم"
+              - option "بعد يومين"
+              - option "بعد 3 أيام"
+              - option "بعد 4 أيام"
+              - option "بعد 5 أيام"
+              - option "بعد أسبوع"
+            - combobox [ref=e141]:
+              - option "واجب" [selected]
+              - option "اختبار"
+              - option "مشروع"
+              - option "أخرى"
+            - button "+ إضافة" [ref=e142] [cursor=pointer]:
+              - generic [ref=e143]: +
+              - text: إضافة
+          - generic [ref=e144]:
+            - button "الكل" [ref=e145] [cursor=pointer]
+            - button "واجبات" [ref=e146] [cursor=pointer]
+            - button "اختبارات" [ref=e147] [cursor=pointer]
+            - button "مشاريع" [ref=e148] [cursor=pointer]
+            - button "أخرى" [ref=e149] [cursor=pointer]
+          - generic [ref=e150]:
+            - generic [ref=e151]:
+              - generic [ref=e152] [cursor=pointer]: 
+              - generic [ref=e153]:
+                - paragraph [ref=e154]: حل تمارين الرياضيات ص 45-46
+                - paragraph [ref=e155]: اليوم
+              - generic [ref=e156]: واجب
+              - button "" [ref=e157] [cursor=pointer]:
+                - generic [ref=e158]: 
+            - generic [ref=e159]:
+              - generic [ref=e160] [cursor=pointer]: 
+              - generic [ref=e161]:
+                - paragraph [ref=e162]: اختبار العلوم يوم الأحد
+                - paragraph [ref=e163]: 18 مايو
+              - generic [ref=e164]: اختبار
+              - button "" [ref=e165] [cursor=pointer]:
+                - generic [ref=e166]: 
+            - generic [ref=e167]:
+              - generic [ref=e168] [cursor=pointer]: 
+              - generic [ref=e169]:
+                - paragraph [ref=e170]: مشروع الجغرافيا
+                - paragraph [ref=e171]: 20 مايو
+              - generic [ref=e172]: مشروع
+              - button "" [ref=e173] [cursor=pointer]:
+                - generic [ref=e174]: 
+            - generic [ref=e175]:
+              - generic [ref=e176] [cursor=pointer]: 
+              - generic [ref=e177]:
+                - paragraph [ref=e178]: قراءة قصة العربية
+                - paragraph [ref=e179]: اليوم
+              - generic [ref=e180]: واجب
+              - button "" [ref=e181] [cursor=pointer]:
+                - generic [ref=e182]: 
+            - generic [ref=e183]:
+              - generic [ref=e184] [cursor=pointer]: 
+              - generic [ref=e185]:
+                - paragraph [ref=e186]: مراجعة الإنجليزية
+                - paragraph [ref=e187]: 19 مايو
+              - generic [ref=e188]: اختبار
+              - button "" [ref=e189] [cursor=pointer]:
+                - generic [ref=e190]: 
+      - generic [ref=e191]:
+        - heading " الإشعارات" [level=3] [ref=e192]:
+          - generic [ref=e193]: 
+          - text: الإشعارات
+        - generic [ref=e194]:
+          - generic [ref=e195] [cursor=pointer]:
+            - generic [ref=e197]: 
+            - generic [ref=e198]:
+              - paragraph [ref=e199]: موعد اختبار الرياضيات
+              - paragraph [ref=e200]: الأحد القادم
+            - generic [ref=e201]: منذ ساعة
+          - generic [ref=e202] [cursor=pointer]:
+            - generic [ref=e204]: 
+            - generic [ref=e205]:
+              - paragraph [ref=e206]: واجب العلوم جاهز
+              - paragraph [ref=e207]: أسرع التسليم
+            - generic [ref=e208]: منذ ساعتين
+          - generic [ref=e209] [cursor=pointer]:
+            - generic [ref=e211]: 
+            - generic [ref=e212]:
+              - paragraph [ref=e213]: اجتماع أولياء الأمور
+              - paragraph [ref=e214]: غداً الساعة 10 صباحاً
+            - generic [ref=e215]: منذ 3 ساعات
+  - option "اختر الاستاذ..." [selected]
+  - option "أحمد سعيد - الرياضيات"
+  - option "خالد عمر - العلوم"
+  - option "منى أحمد - العربية"
+  - option "سارة جون - الإنجليزية"
+  - option "علي محمد - التاريخ"
+  - option "فاطمة علي - الجغرافيا"

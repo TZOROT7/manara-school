@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منارة التعليم الذكي - الأستاذ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Cairo', sans-serif; }
+        :root { --primary: #0369a1; --secondary: #0ea5e9; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; }
+        body { background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); min-height: 100vh; }
+        .navbar { background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .sidebar { position: fixed; top: 0; right: -320px; width: 320px; height: 100vh; background: white; box-shadow: -5px 0 40px rgba(0,0,0,0.15); transition: right 0.4s cubic-bezier(0.4,0,0.2,1); z-index: 1000; }
+        .sidebar.active { right: 0; }
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; }
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+        .stat-card { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.3s ease; }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+        .student-row { background: white; border-radius: 16px; padding: 14px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); transition: all 0.2s ease; }
+        .student-row:hover { transform: translateX(5px); box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        .grade-bar { height: 8px; border-radius: 10px; background: #e2e8f0; overflow: hidden; }
+        .grade-bar-fill { height: 100%; border-radius: 10px; transition: width 0.8s ease; }
+        .section-title { font-size: 20px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 10px; }
+        .section-title i { color: var(--primary); }
+        .schedule-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+        .schedule-header { background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 20px; }
+        .schedule-item { padding: 16px 20px; border-bottom: 1px solid #f1f5f9; transition: all 0.2s ease; display: flex; align-items: center; gap: 15px; }
+        .schedule-item:hover { background: #f8fafc; }
+        .schedule-item:last-child { border-bottom: none; }
+        .time-badge { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+        .menu-btn { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; }
+        .menu-btn:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(14,165,233,0.4); }
+        .assign-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px; }
+        .assign-modal.active { opacity: 1; visibility: visible; }
+        .assign-modal .modal-content { background: white; border-radius: 24px; width: 100%; max-width: 550px; max-height: 85vh; overflow-y: auto; transform: scale(0.9); transition: transform 0.3s ease; }
+        .assign-modal.active .modal-content { transform: scale(1); }
+        .msg-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px; }
+        .msg-modal.active { opacity: 1; visibility: visible; }
+        .msg-modal .modal-content { background: white; border-radius: 24px; width: 100%; max-width: 500px; max-height: 80vh; overflow-y: auto; transform: scale(0.9); transition: transform 0.3s ease; }
+        .msg-modal.active .modal-content { transform: scale(1); }
+        .notif-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px; }
+        .notif-modal.active { opacity: 1; visibility: visible; }
+        .notif-modal .modal-content { background: white; border-radius: 24px; width: 100%; max-width: 550px; max-height: 85vh; overflow-y: auto; transform: scale(0.9); transition: transform 0.3s ease; }
+        .notif-modal.active .modal-content { transform: scale(1); }
+        .week-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px; }
+        .week-modal.active { opacity: 1; visibility: visible; }
+        .week-modal .modal-content { background: white; border-radius: 24px; width: 100%; max-width: 600px; max-height: 85vh; overflow-y: auto; transform: scale(0.9); transition: transform 0.3s ease; }
+        .week-modal.active .modal-content { transform: scale(1); }
+        .settings-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px; }
+        .settings-modal.active { opacity: 1; visibility: visible; }
+        .settings-modal .modal-content { background: white; border-radius: 24px; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; transform: scale(0.9); transition: transform 0.3s ease; }
+        .settings-modal.active .modal-content { transform: scale(1); }
+        .bulknotif-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px; }
+        .bulknotif-modal.active { opacity: 1; visibility: visible; }
+        .bulknotif-modal .modal-content { background: white; border-radius: 24px; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; transform: scale(0.9); transition: transform 0.3s ease; }
+        .bulknotif-modal.active .modal-content { transform: scale(1); }
+        .msg-bubble { padding: 12px 16px; border-radius: 18px; max-width: 85%; word-break: break-word; }
+        .msg-sent { background: #0ea5e9; color: white; border-bottom-left-radius: 4px; align-self: flex-end; }
+        .msg-received { background: #f1f5f9; color: #1e293b; border-bottom-right-radius: 4px; align-self: flex-start; }
+        @media (min-width: 1024px) { .sidebar { width: 280px; right: -280px; } }
+        @media (max-width: 1024px) { .navbar { padding: 12px 16px; } }
+        @media (max-width: 768px) {
+            body { padding-top: 80px; } .navbar { padding: 10px 16px; }
+            .sidebar { width: 85%; right: -85%; } .section-title { font-size: 16px; }
+            .stat-card { padding: 14px; } .stat-card p { font-size: 14px; }
+            .student-row { padding: 12px; flex-direction: column; align-items: flex-start; gap: 6px; }
+            .assign-modal .modal-content, .msg-modal .modal-content, .notif-modal .modal-content, .week-modal .modal-content, .settings-modal .modal-content, .bulknotif-modal .modal-content { width: 95%; margin: 10px; max-height: 85vh; }
+            .menu-btn { width: 40px; height: 40px; } .px-6 { padding-left: 12px; padding-right: 12px; }
+        }
+        .dark-mode { background: #0f172a !important; }
+        .dark-mode .navbar { background: #1e293b !important; }
+        .dark-mode .sidebar { background: #1e293b !important; }
+        .dark-mode .sidebar a span { color: #cbd5e1 !important; }
+        .dark-mode .sidebar h2 { color: #f1f5f9 !important; }
+        .dark-mode .stat-card { background: #1e293b !important; }
+        .dark-mode .student-row { background: #1e293b !important; }
+        .dark-mode .student-row p { color: #e2e8f0 !important; }
+        .dark-mode .schedule-card { background: #1e293b !important; }
+        .dark-mode .schedule-item { background: #1e293b !important; border-color: #334155 !important; }
+        .dark-mode .schedule-item p { color: #e2e8f0 !important; }
+        .dark-mode .section-title { color: #f1f5f9 !important; }
+        .dark-mode .bg-white { background: #1e293b !important; }
+        .dark-mode .bg-gray-50 { background: #334155 !important; }
+        .dark-mode .text-gray-800 { color: #f1f5f9 !important; }
+        .dark-mode .text-gray-700 { color: #cbd5e1 !important; }
+        .dark-mode .text-gray-600 { color: #94a3b8 !important; }
+        .dark-mode .text-gray-500 { color: #94a3b8 !important; }
+        .dark-mode .text-gray-400 { color: #64748b !important; }
+        .dark-mode .assign-modal .modal-content { background: #1e293b !important; }
+        .dark-mode .msg-modal .modal-content { background: #1e293b !important; }
+        .dark-mode .notif-modal .modal-content { background: #1e293b !important; }
+        .dark-mode .week-modal .modal-content { background: #1e293b !important; }
+        .dark-mode .settings-modal .modal-content { background: #1e293b !important; }
+        .dark-mode .bulknotif-modal .modal-content { background: #1e293b !important; }
+        .dark-mode .modal-content h3 { color: #f1f5f9 !important; }
+        .dark-mode .modal-content p { color: #cbd5e1 !important; }
+        .dark-mode .modal-content h4 { color: #f1f5f9 !important; }
+        .dark-mode select, .dark-mode input, .dark-mode textarea { background: #334155 !important; border-color: #475569 !important; color: #e2e8f0 !important; }
+        .dark-mode select option { background: #1e293b !important; color: #e2e8f0 !important; }
+        .dark-mode .grade-bar { background: #334155 !important; }
+        .dark-mode .schedule-header { background: linear-gradient(135deg, #1e40af, #0369a1) !important; }
+        .dark-mode .border-b { border-color: #334155 !important; }
+        .dark-mode .border-t { border-color: #334155 !important; }
+        .dark-mode .border-2 { border-color: #475569 !important; }
+        .dark-mode .msg-received { background: #334155 !important; color: #e2e8f0 !important; }
+        @media (max-width: 480px) {
+            .grid-cols-2, .grid-cols-3 { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .stat-card { padding: 12px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="flex items-center justify-between max-w-7xl mx-auto">
+            <div class="flex items-center gap-5">
+                <div class="menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars text-white text-lg"></i>
+                </div>
+                <div class="flex items-center gap-3 p-2 rounded-2xl bg-blue-50">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-sm font-bold">أ</div>
+                    <div class="text-right">
+                        <h2 class="text-sm font-bold text-gray-800" id="teacherName">أحمد سعيد</h2>
+                        <p class="text-xs text-gray-500" id="teacherSubject">الرياضيات</p>
+                    </div>
+                </div>
+            </div>
+            <button onclick="showSettingsModal()" class="p-3 rounded-xl hover:bg-gray-100 transition-colors">
+                <i class="fas fa-cog text-gray-600 text-lg"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar p-6 overflow-y-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-xl font-bold text-gray-800" data-i18n="القائمة">القائمة</h2>
+            <button onclick="toggleSidebar()" class="text-gray-500 hover:text-gray-700 p-2">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <div class="space-y-2">
+            <a href="#" onclick="showPage('dashboard')" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-blue-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center"><i class="fas fa-home text-blue-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="الرئيسية">الرئيسية</span>
+            </a>
+            <a href="#" onclick="showPage('students')" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-green-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center"><i class="fas fa-user-graduate text-green-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="الطلاب">الطلاب</span>
+            </a>
+            <a href="#" onclick="showPage('grades')" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-purple-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center"><i class="fas fa-star text-purple-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="الدرجات">الدرجات</span>
+            </a>
+            <a href="#" onclick="showPage('attendance')" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-red-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center"><i class="fas fa-calendar-check text-red-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="الغياب">الغياب</span>
+            </a>
+            <a href="#" onclick="showPage('files')" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-cyan-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-cyan-100 flex items-center justify-center"><i class="fas fa-folder-open text-cyan-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="الملفات">الملفات</span>
+            </a>
+            <a href="#" onclick="showWeekModal()" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-indigo-50 transition-colors cursor-pointer">
+                <div class="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center"><i class="fas fa-calendar-week text-indigo-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="الجدول الأسبوعي">الجدول الأسبوعي</span>
+            </a>
+            <a href="#" onclick="showPage('assignments')" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-orange-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center"><i class="fas fa-file-alt text-orange-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="الواجبات">الواجبات</span>
+            </a>
+            <a href="#" onclick="showNotificationsModal()" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-yellow-50 transition-colors cursor-pointer">
+                <div class="w-12 h-12 rounded-xl bg-yellow-100 flex items-center justify-center"><i class="fas fa-bell text-yellow-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="الإشعارات">الإشعارات</span>
+            </a>
+            <a href="#" onclick="showSettingsModal()" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center"><i class="fas fa-cog text-gray-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="الإعدادات">الإعدادات</span>
+            </a>
+            <a href="ayman.html" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors mt-2">
+                <div class="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center"><i class="fas fa-sign-out-alt text-gray-600 text-lg"></i></div>
+                <span class="text-gray-700 font-semibold text-base" data-i18n="تسجيل خروج">تسجيل خروج</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="pt-28 px-6 pb-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- صفحة الرئيسية -->
+            <div id="page-dashboard" class="page-content">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6" id="statsGrid">
+                    <div class="stat-card text-center"><div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center mx-auto mb-3"><i class="fas fa-user-graduate text-blue-600 text-xl"></i></div><p class="text-3xl font-bold text-gray-800">24</p><p class="text-sm text-gray-500 mt-1" data-i18n="عدد الطلاب">عدد الطلاب</p></div>
+                    <div class="stat-card text-center"><div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center mx-auto mb-3"><i class="fas fa-chalkboard text-green-600 text-xl"></i></div><p class="text-3xl font-bold text-gray-800">4</p><p class="text-sm text-gray-500 mt-1" data-i18n="حصص اليوم">حصص اليوم</p></div>
+                    <div class="stat-card text-center"><div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center mx-auto mb-3"><i class="fas fa-file-alt text-orange-600 text-xl"></i></div><p class="text-3xl font-bold text-gray-800">6</p><p class="text-sm text-gray-500 mt-1" data-i18n="واجبات غير مصححة">واجبات غير مصححة</p></div>
+                    <div class="stat-card text-center"><div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center mx-auto mb-3"><i class="fas fa-envelope text-purple-600 text-xl"></i></div><p class="text-3xl font-bold text-gray-800">3</p><p class="text-sm text-gray-500 mt-1" data-i18n="رسائل جديدة">رسائل جديدة</p></div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="section-title mb-4"><i class="fas fa-clock"></i> <span data-i18n="جدول اليوم">جدول اليوم</span></h3>
+                        <div class="schedule-card">
+                            <div class="schedule-header">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <h4 class="text-lg font-bold text-white" id="todayName">الخميس</h4>
+                                        <p class="text-blue-200 text-sm" id="todayDate">16 مايو 2026</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button onclick="changeScheduleDay(-1)" class="bg-white/20 px-3 py-2 rounded-xl text-sm font-semibold hover:bg-white/30 transition-colors"><i class="fas fa-chevron-right"></i></button>
+                                        <button onclick="changeScheduleDay(1)" class="bg-white/20 px-3 py-2 rounded-xl text-sm font-semibold hover:bg-white/30 transition-colors"><i class="fas fa-chevron-left"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="todaySchedule"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="section-title mb-4"><i class="fas fa-tasks"></i> <span data-i18n="آخر الواجبات">آخر الواجبات</span></h3>
+                        <div class="bg-white rounded-2xl p-6 shadow-lg" id="recentAssignments"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الطلاب -->
+            <div id="page-students" class="page-content hidden">
+                <h3 class="section-title mb-4"><i class="fas fa-user-graduate"></i> <span data-i18n="الطلاب">الطلاب</span></h3>
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                        <input type="text" id="studentSearch" oninput="filterStudents()" placeholder="بحث عن طالب..." data-i18n-placeholder="بحث عن طالب..." class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 text-right">
+                        <select id="classFilter" onchange="filterStudents()" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 bg-white">
+                            <option value="all" data-i18n-option="الكل">الكل</option>
+                            <option value="5أ">الصف الخامس - أ</option>
+                            <option value="5ب">الصف الخامس - ب</option>
+                            <option value="6أ">الصف السادس - أ</option>
+                        </select>
+                    </div>
+                    <div id="studentsList" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- صفحة الواجبات -->
+            <div id="page-assignments" class="page-content hidden">
+                <h3 class="section-title mb-4"><i class="fas fa-file-alt"></i> <span data-i18n="الواجبات">الواجبات</span></h3>
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <button onclick="showAddAssignment()" class="mb-4 w-full py-3 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-semibold rounded-xl hover:from-orange-700 hover:to-orange-600 transition-all"><i class="fas fa-plus-circle ml-2"></i><span data-i18n="إضافة واجب جديد">إضافة واجب جديد</span></button>
+                    <div id="addAssignmentForm" class="mb-6 p-4 bg-gray-50 rounded-xl hidden">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <select id="assignSubject" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 bg-white"></select>
+                            <select id="assignClass" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 bg-white">
+                                <option value="5أ">الصف الخامس - أ</option>
+                                <option value="5ب">الصف الخامس - ب</option>
+                                <option value="6أ">الصف السادس - أ</option>
+                            </select>
+                        </div>
+                        <input type="text" id="assignTitle" required placeholder="عنوان الواجب" data-i18n-placeholder="عنوان الواجب" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 text-right mb-3">
+                        <textarea id="assignDesc" rows="2" placeholder="وصف الواجب" data-i18n-placeholder="وصف الواجب" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 text-right mb-3"></textarea>
+                        <div class="flex flex-col sm:flex-row gap-3 mb-3">
+                            <input type="date" id="assignDeadline" class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 bg-white">
+                            <input type="file" id="assignFile" class="hidden">
+                            <button type="button" onclick="document.getElementById('assignFile').click()" class="px-5 py-3 bg-gray-100 text-gray-600 font-semibold rounded-xl hover:bg-gray-200 transition-all"><i class="fas fa-paperclip"></i> <span data-i18n="ارفق ملف">ارفق ملف</span></button>
+                            <span id="assignFileName" class="text-xs text-gray-400 self-center"></span>
+                        </div>
+                        <button onclick="addAssignment()" class="w-full py-3 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold rounded-xl hover:from-orange-700 hover:to-orange-600 transition-all"><i class="fas fa-upload ml-2"></i><span data-i18n="نشر الواجب">نشر الواجب</span></button>
+                    </div>
+                    <div id="assignmentsList" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- صفحة الرسائل -->
+            <div id="page-messages" class="page-content hidden">
+                <h3 class="section-title mb-4"><i class="fas fa-comments"></i> <span data-i18n="الرسائل">الرسائل</span></h3>
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex gap-2 mb-4">
+                        <select id="msgStudentSelect" class="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 bg-white">
+                            <option value="" data-i18n-option="اختر الطالب...">اختر الطالب...</option>
+                        </select>
+                        <button onclick="loadStudentConversation()" class="px-4 py-3 bg-teal-500 text-white font-semibold rounded-xl hover:bg-teal-600 transition-all"><i class="fas fa-comments"></i></button>
+                    </div>
+                    <div id="conversationList" class="space-y-3 mb-4 max-h-60 overflow-y-auto p-2"></div>
+                    <form onsubmit="sendStudentMessage(event)" class="space-y-3 border-t pt-4">
+                        <textarea id="msgText" rows="2" required placeholder="اكتب رسالتك..." data-i18n-placeholder="اكتب رسالتك..." class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 text-right"></textarea>
+                        <div class="flex items-center gap-2">
+                            <button type="submit" class="px-6 py-3 bg-gradient-to-r from-teal-600 to-teal-500 text-white font-bold rounded-xl hover:from-teal-700 hover:to-teal-600 transition-all"><i class="fas fa-paper-plane ml-2"></i><span data-i18n="إرسال">إرسال</span></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- صفحة الدرجات -->
+            <div id="page-grades" class="page-content hidden">
+                <h3 class="section-title mb-4"><i class="fas fa-star"></i> <span data-i18n="الدرجات">الدرجات</span></h3>
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                        <select id="gradeSubject" onchange="renderGrades()" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-purple-500 bg-white"></select>
+                        <select id="gradeClass" onchange="renderGrades()" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-purple-500 bg-white">
+                            <option value="all" data-i18n-option="كل الصفوف">كل الصفوف</option>
+                            <option value="5أ">الصف الخامس - أ</option>
+                            <option value="5ب">الصف الخامس - ب</option>
+                            <option value="6أ">الصف السادس - أ</option>
+                        </select>
+                    </div>
+                    <div class="overflow-x-auto" id="gradesList"></div>
+                </div>
+            </div>
+
+            <!-- صفحة الغياب -->
+            <div id="page-attendance" class="page-content hidden">
+                <h3 class="section-title mb-4"><i class="fas fa-calendar-check"></i> <span data-i18n="الغياب">الغياب</span></h3>
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                        <select id="attSubject" onchange="renderAttendance()" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-red-500 bg-white"></select>
+                        <select id="attClass" onchange="renderAttendance()" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-red-500 bg-white">
+                            <option value="5أ">الصف الخامس - أ</option>
+                            <option value="5ب">الصف الخامس - ب</option>
+                            <option value="6أ">الصف السادس - أ</option>
+                        </select>
+                        <input type="date" id="attDate" onchange="renderAttendance()" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-red-500 bg-white">
+                    </div>
+                    <div id="attendanceList"></div>
+                    <button onclick="saveAttendance()" class="mt-4 w-full py-3 bg-gradient-to-r from-red-600 to-red-500 text-white font-bold rounded-xl hover:from-red-700 hover:to-red-600 transition-all"><i class="fas fa-save ml-2"></i><span data-i18n="حفظ الغياب">حفظ الغياب</span></button>
+                </div>
+            </div>
+
+            <!-- صفحة الملفات -->
+            <div id="page-files" class="page-content hidden">
+                <h3 class="section-title mb-4"><i class="fas fa-folder-open"></i> <span data-i18n="الملفات">الملفات</span></h3>
+                <div class="bg-white rounded-2xl p-6 shadow-lg">
+                    <button onclick="toggleUploadFile()" class="mb-4 w-full py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 text-white font-semibold rounded-xl hover:from-cyan-700 hover:to-cyan-600 transition-all"><i class="fas fa-plus-circle ml-2"></i><span data-i18n="رفع ملف جديد">رفع ملف جديد</span></button>
+                    <div id="uploadFileForm" class="mb-6 p-4 bg-gray-50 rounded-xl hidden">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <select id="fileSubject" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-cyan-500 bg-white"></select>
+                            <select id="fileClass" class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-cyan-500 bg-white">
+                                <option value="5أ">الصف الخامس - أ</option>
+                                <option value="5ب">الصف الخامس - ب</option>
+                                <option value="6أ">الصف السادس - أ</option>
+                            </select>
+                        </div>
+                        <input type="text" id="fileTitle" placeholder="اسم الملف" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-cyan-500 text-right mb-3">
+                        <div class="flex items-center gap-3 mb-3">
+                            <input type="file" id="fileUpload" class="hidden">
+                            <button type="button" onclick="document.getElementById('fileUpload').click()" class="px-5 py-3 bg-gray-100 text-gray-600 font-semibold rounded-xl hover:bg-gray-200 transition-all"><i class="fas fa-paperclip"></i> <span data-i18n="اختر ملف">اختر ملف</span></button>
+                            <span id="uploadFileName" class="text-xs text-gray-400 flex-1 truncate"></span>
+                        </div>
+                        <button onclick="uploadFile()" class="w-full py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 text-white font-bold rounded-xl hover:from-cyan-700 hover:to-cyan-600 transition-all"><i class="fas fa-upload ml-2"></i><span data-i18n="رفع">رفع</span></button>
+                    </div>
+                    <div id="filesList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الجدول الأسبوعي -->
+    <div class="week-modal" id="weekModal">
+        <div class="modal-content p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800"><span data-i18n="الجدول الأسبوعي">الجدول الأسبوعي</span></h3>
+                <button onclick="closeWeekModal()" class="text-gray-500 hover:text-gray-700 p-2"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <table class="w-full text-center">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="p-3 text-gray-600 font-semibold text-sm" data-i18n="الحصة">الحصة</th>
+                        <th class="p-3 text-blue-600 font-semibold text-sm" data-i18n="الأحد">الأحد</th>
+                        <th class="p-3 text-gray-600 font-semibold text-sm" data-i18n="الاثنين">الاثنين</th>
+                        <th class="p-3 text-gray-600 font-semibold text-sm" data-i18n="الثلاثاء">الثلاثاء</th>
+                        <th class="p-3 text-gray-600 font-semibold text-sm" data-i18n="الأربعاء">الأربعاء</th>
+                        <th class="p-3 text-gray-600 font-semibold text-sm" data-i18n="الخميس">الخميس</th>
+                    </tr>
+                </thead>
+                <tbody id="weekTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- نافذة الإشعارات -->
+    <div class="notif-modal" id="notifModal">
+        <div class="modal-content p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-bell ml-2 text-yellow-500"></i><span data-i18n="الإشعارات">الإشعارات</span></h3>
+                <button onclick="closeNotificationsModal()" class="text-gray-500 hover:text-gray-700 p-2"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="space-y-3 mb-4">
+                <button onclick="showBulkNotifModal()" class="w-full py-3 bg-gradient-to-r from-yellow-600 to-yellow-500 text-white font-semibold rounded-xl hover:from-yellow-700 hover:to-yellow-600 transition-all"><i class="fas fa-bullhorn ml-2"></i><span data-i18n="إرسال إشعار جماعي">إرسال إشعار جماعي</span></button>
+            </div>
+            <div id="fullNotifList" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- نافذة إشعار جماعي -->
+    <div class="bulknotif-modal" id="bulkNotifModal">
+        <div class="modal-content p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-bullhorn ml-2 text-yellow-500"></i><span data-i18n="إرسال إشعار جماعي">إرسال إشعار جماعي</span></h3>
+                <button onclick="closeBulkNotifModal()" class="text-gray-500 hover:text-gray-700 p-2"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="space-y-4">
+                <select id="bulkNotifClass" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-yellow-500 bg-white">
+                    <option value="all" data-i18n-option="جميع الصفوف">جميع الصفوف</option>
+                    <option value="5أ">الصف الخامس - أ</option>
+                    <option value="5ب">الصف الخامس - ب</option>
+                    <option value="6أ">الصف السادس - أ</option>
+                </select>
+                <input type="text" id="bulkNotifTitle" required placeholder="عنوان الإشعار" data-i18n-placeholder="عنوان الإشعار" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-yellow-500 text-right">
+                <textarea id="bulkNotifDesc" rows="3" required placeholder="نص الإشعار" data-i18n-placeholder="نص الإشعار" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-yellow-500 text-right"></textarea>
+                <button onclick="sendBulkNotification()" class="w-full py-3 bg-gradient-to-r from-yellow-600 to-yellow-500 text-white font-bold rounded-xl hover:from-yellow-700 hover:to-yellow-600 transition-all"><i class="fas fa-paper-plane ml-2"></i><span data-i18n="إرسال">إرسال</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإعدادات -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="modal-content p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800"><i class="fas fa-cog ml-2 text-gray-500"></i><span data-i18n="الإعدادات">الإعدادات</span></h3>
+                <button onclick="closeSettingsModal()" class="text-gray-500 hover:text-gray-700 p-2"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-gray-50 rounded-2xl p-5">
+                    <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="fas fa-lock text-blue-500"></i><span data-i18n="تغيير كلمة المرور">تغيير كلمة المرور</span></h4>
+                    <form onsubmit="changePassword(event)" class="space-y-3">
+                        <input type="password" id="currentPass" placeholder="كلمة المرور الحالية" data-i18n-placeholder="كلمة المرور الحالية" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 bg-white text-right">
+                        <input type="password" id="newPass" placeholder="كلمة المرور الجديدة" data-i18n-placeholder="كلمة المرور الجديدة" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 bg-white text-right">
+                        <input type="password" id="confirmPass" placeholder="تأكيد كلمة المرور" data-i18n-placeholder="تأكيد كلمة المرور" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 bg-white text-right">
+                        <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold rounded-xl hover:from-blue-700 hover:to-blue-600 transition-all" data-i18n="تحديث كلمة المرور">تحديث كلمة المرور</button>
+                    </form>
+                </div>
+                <div class="bg-gray-50 rounded-2xl p-5">
+                    <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="fas fa-palette text-purple-500"></i><span data-i18n="الثيم">الثيم</span></h4>
+                    <div class="flex gap-3">
+                        <button onclick="setTheme('light')" id="themeLight" class="flex-1 py-3 px-4 bg-white border-2 border-blue-500 rounded-xl font-semibold text-gray-700 hover:bg-blue-50 transition-all"><i class="fas fa-sun ml-2 text-yellow-500"></i><span data-i18n="فاتح">فاتح</span></button>
+                        <button onclick="setTheme('dark')" id="themeDark" class="flex-1 py-3 px-4 bg-gray-800 border-2 border-transparent rounded-xl font-semibold text-white hover:bg-gray-700 transition-all"><i class="fas fa-moon ml-2 text-yellow-300"></i><span data-i18n="داكن">داكن</span></button>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-2xl p-5">
+                    <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="fas fa-language text-green-500"></i><span data-i18n="اللغة">اللغة</span></h4>
+                    <div class="flex gap-3">
+                        <button onclick="setLanguage('ar')" id="langAr" class="flex-1 py-3 px-4 bg-white border-2 border-green-500 rounded-xl font-semibold text-gray-700 hover:bg-green-50 transition-all">العربية</button>
+                        <button onclick="setLanguage('en')" id="langEn" class="flex-1 py-3 px-4 bg-white border-2 border-transparent rounded-xl font-semibold text-gray-700 hover:bg-green-50 transition-all">English</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const teacherInfo = {
+            name: 'أحمد سعيد',
+            subject: 'الرياضيات',
+            classes: ['5أ', '5ب', '6أ']
+        };
+
+        function populateTeacherSubjects() {
+            const subs = [teacherInfo.subject];
+            ['gradeSubject', 'attSubject', 'fileSubject', 'assignSubject'].forEach(id => {
+                const sel = document.getElementById(id);
+                if (sel) {
+                    sel.innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join('');
+                }
+            });
+        }
+
+        const dayNames = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const dayNamesEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+        const students = [
+            { id: 1, name: 'أحمد محمد', class: '5أ', grade: 95, attendance: 2, avatar: 'أ' },
+            { id: 2, name: 'سارة خالد', class: '5أ', grade: 88, attendance: 0, avatar: 'س' },
+            { id: 3, name: 'محمد علي', class: '5أ', grade: 72, attendance: 4, avatar: 'م' },
+            { id: 4, name: 'نورة أحمد', class: '5ب', grade: 91, attendance: 1, avatar: 'ن' },
+            { id: 5, name: 'يوسف عمر', class: '5ب', grade: 65, attendance: 5, avatar: 'ي' },
+            { id: 6, name: 'لمى سامي', class: '5ب', grade: 97, attendance: 0, avatar: 'ل' },
+            { id: 7, name: 'عبدالله فهد', class: '6أ', grade: 82, attendance: 3, avatar: 'ع' },
+            { id: 8, name: 'رنا ناصر', class: '6أ', grade: 78, attendance: 2, avatar: 'ر' },
+            { id: 9, name: 'عمر حسن', class: '6أ', grade: 93, attendance: 1, avatar: 'ع' },
+        ];
+
+        let currentLang = 'ar';
+        function tr(key) { return currentLang === 'ar' ? key : trEn[key] || key; }
+        const trEn = {
+            'الطلاب': 'Students', 'الرئيسية': 'Dashboard', 'الجدول الأسبوعي': 'Weekly Schedule',
+            'الواجبات': 'Assignments', 'الرسائل': 'Messages', 'الإشعارات': 'Notifications',
+            'الإعدادات': 'Settings', 'تسجيل خروج': 'Logout', 'القائمة': 'Menu',
+            'عدد الطلاب': 'Students Count', 'حصص اليوم': "Today's Classes",
+            'واجبات غير مصححة': 'Uncorrected Assignments', 'رسائل جديدة': 'New Messages',
+            'جدول اليوم': "Today's Schedule", 'آخر الواجبات': 'Recent Assignments',
+            'إضافة واجب جديد': 'Add New Assignment', 'نشر الواجب': 'Publish Assignment',
+            'تغيير كلمة المرور': 'Change Password', 'الثيم': 'Theme', 'فاتح': 'Light',
+            'داكن': 'Dark', 'اللغة': 'Language', 'تحديث كلمة المرور': 'Update Password',
+            'إرسال': 'Send', 'أخرى': 'Other', 'إغلاق': 'Close', 'تسليم': 'Deadline',
+            'الدرجات': 'Grades', 'الغياب': 'Attendance', 'الملفات': 'Files',
+            'حفظ الغياب': 'Save Attendance', 'رفع ملف جديد': 'Upload New File',
+            'إرسال إشعار جماعي': 'Send Bulk Notification', 'رفع': 'Upload',
+            'حفظ': 'Save', 'الكل': 'All',
+            'بحث عن طالب...': 'Search for student...', 'عنوان الواجب': 'Assignment title',
+            'وصف الواجب': 'Assignment description', 'ارفق ملف': 'Attach file',
+            'اختر الطالب...': 'Select student...', 'اكتب رسالتك...': 'Write your message...',
+            'اختر ملف': 'Choose file', 'جميع الصفوف': 'All classes',
+            'عنوان الإشعار': 'Notification title', 'نص الإشعار': 'Notification text',
+            'لا توجد حصص': 'No classes', 'لا توجد حصص اليوم': 'No classes today',
+            'لا توجد حصص في عطلة نهاية الأسبوع': 'No classes on the weekend',
+            'لا يوجد طلاب': 'No students', 'غياب': 'Absences',
+            'الصف': 'Class', 'الطالب': 'Student', 'حاضر': 'Present', 'غائب': 'Absent',
+            'المادة:': 'Subject:', 'التاريخ:': 'Date:',
+            'لا توجد ملفات': 'No files', 'لا توجد واجبات': 'No assignments',
+            'اختر طالباً لعرض المحادثة': 'Select a student to view conversation',
+            'لا توجد رسائل سابقة': 'No previous messages',
+            'الرجاء إدخال عنوان الواجب': 'Please enter an assignment title',
+            'تم نشر الواجب بنجاح!': 'Assignment published successfully!',
+            'الرجاء اختيار الطالب': 'Please select a student',
+            'الرجاء كتابة رسالة': 'Please write a message',
+            'تم إرسال الرسالة إلى': 'Message sent to',
+            'الرجاء ملء جميع الحقول': 'Please fill all fields',
+            'تم إرسال الإشعار إلى': 'Notification sent to',
+            'الرجاء إدخال اسم الملف': 'Please enter file name',
+            'تم رفع الملف بنجاح!': 'File uploaded successfully!',
+            'تم حذف الملف': 'File deleted',
+            'تم حفظ غياب': 'Attendance saved for',
+            'تم حفظ درجات': 'Grades saved for',
+            'كلمة المرور الجديدة غير متطابقة': 'New password does not match',
+            'كلمة المرور يجب أن تكون 6 أحرف على الأقل': 'Password must be at least 6 characters',
+            'تم تغيير كلمة المرور بنجاح!': 'Password changed successfully!',
+            'تم تطبيق الثيم الداكن': 'Dark theme applied',
+            'تم تطبيق الثيم الفاتح': 'Light theme applied',
+            'Language changed to English': 'Language changed to English',
+            'تم تغيير اللغة إلى العربية': 'Language changed to Arabic',
+            'جاري تحميل': 'Downloading',
+            'كل الصفوف': 'All Classes',
+            'بعض القيم غير صحيحة (تأكد من الدرجات)': 'Some values are invalid (check grades)',
+            'كلمة المرور الحالية': 'Current password',
+            'كلمة المرور الجديدة': 'New password',
+            'تأكيد كلمة المرور': 'Confirm password',
+            'الحصة': 'Period',
+            'الأحد': 'Sunday', 'الاثنين': 'Monday', 'الثلاثاء': 'Tuesday',
+            'الأربعاء': 'Wednesday', 'الخميس': 'Thursday', 'الجمعة': 'Friday', 'السبت': 'Saturday',
+            'امتحان شهر أول': 'First Month Exam',
+            'امتحان شهر ثاني': 'Second Month Exam',
+            'امتحان نصف السنة': 'Mid-Year Exam',
+            'امتحان شهر أول (ثاني)': 'Third Month Exam',
+            'امتحان شهر ثاني (ثاني)': 'Fourth Month Exam',
+            'امتحان نهاية السنة': 'Final Exam',
+        };
+
+        const teacherSchedule = [
+            { day: 0, periods: ['8:00 - 8:45', '9:00 - 9:45', '10:00 - 10:45', '11:00 - 11:45'], classes: ['5أ', '5ب', '-', '6أ'] },
+            { day: 1, periods: ['8:00 - 8:45', '9:00 - 9:45', '10:00 - 10:45', '11:00 - 11:45'], classes: ['5ب', '-', '5أ', '-'] },
+            { day: 2, periods: ['8:00 - 8:45', '9:00 - 9:45', '10:00 - 10:45', '11:00 - 11:45'], classes: ['6أ', '5أ', '-', '5ب'] },
+            { day: 3, periods: ['8:00 - 8:45', '9:00 - 9:45', '10:00 - 10:45', '11:00 - 11:45'], classes: ['-', '5ب', '6أ', '5أ'] },
+            { day: 4, periods: ['8:00 - 8:45', '9:00 - 9:45', '10:00 - 10:45', '11:00 - 11:45'], classes: ['5أ', '6أ', '5ب', '-'] },
+        ];
+
+        const weekSchedule = [
+            { period: '1', subjects: ['الرياضيات', 'العربية', 'التاريخ', 'الرياضيات', 'الإنجليزية'] },
+            { period: '2', subjects: ['العلوم', 'الإنجليزية', 'الجغرافيا', 'العلوم', 'العربية'] },
+            { period: '3', subjects: ['العربية', 'الرياضيات', 'العلوم', 'التاريخ', 'الرياضيات'] },
+            { period: '4', subjects: ['الإنجليزية', 'العلوم', 'الرياضيات', 'العربية', 'العلوم'] },
+        ];
+
+        let assignments = [
+            { id: 1, subject: 'الرياضيات', title: 'حل تمارين صفحة 45', desc: 'حل التمارين من 1 إلى 10', class: '5أ', deadline: '2026-05-20', file: '', date: '15 مايو' },
+            { id: 2, subject: 'الرياضيات', title: 'مشروع النهايات', desc: 'بحث عن تطبيقات النهايات', class: '6أ', deadline: '2026-05-25', file: 'مشروع_النهايات.pdf', date: '14 مايو' },
+            { id: 3, subject: 'الرياضيات', title: 'تمارين اضافية', desc: 'تمارين للمتفوقين', class: '5ب', deadline: '2026-05-22', file: '', date: '13 مايو' },
+        ];
+
+        let teacherMessages = [
+            { id: 1, student: 'أحمد محمد', text: 'استاذ، ممكن توضيح التمرين 5؟', time: '10:30 ص', direction: 'received' },
+            { id: 2, student: 'أحمد محمد', text: 'بالطبع، التمرين 5 يعتمد على قانون فيثاغورس', time: '10:35 ص', direction: 'sent' },
+            { id: 3, student: 'سارة خالد', text: 'شكراً استاذ على الشرح', time: 'الأمس', direction: 'received' },
+            { id: 4, student: 'سارة خالد', text: 'عفواً، دائماً موجودة', time: 'الأمس', direction: 'sent' },
+        ];
+
+        const notifications = [
+            { title: 'واجب جديد', desc: 'أحمد محمد سلم واجب الرياضيات', time: 'منذ ساعة', icon: 'fa-file-alt', color: 'text-blue-600', bg: 'bg-blue-100' },
+            { title: 'غياب', desc: 'محمد علي غائب اليوم', time: 'منذ ساعتين', icon: 'fa-user-times', color: 'text-red-600', bg: 'bg-red-100' },
+            { title: 'استفسار', desc: 'رسالة جديدة من سارة خالد', time: 'منذ 3 ساعات', icon: 'fa-envelope', color: 'text-green-600', bg: 'bg-green-100' },
+        ];
+
+        let attendanceData = {};
+        function getAttendance(subject, classId, date) {
+            if (!attendanceData[subject]) attendanceData[subject] = {};
+            if (!attendanceData[subject][classId]) attendanceData[subject][classId] = {};
+            if (!attendanceData[subject][classId][date]) {
+                attendanceData[subject][classId][date] = {};
+                students.filter(s => s.class === classId).forEach(s => { attendanceData[subject][classId][date][s.id] = true; });
+            }
+            return attendanceData[subject][classId][date];
+        }
+
+        let teacherFiles = [
+            { id: 1, subject: 'الرياضيات', class: '5أ', title: 'تمارين الفصل الرابع', file: 'تمارين_الرياضيات.pdf' },
+            { id: 2, subject: 'الرياضيات', class: '6أ', title: 'نظرية فيثاغورس', file: 'نظرية_فيثاغورس.pdf' },
+            { id: 3, subject: 'الرياضيات', class: '5ب', title: 'جدول الضرب', file: 'جدول_الضرب.pdf' },
+        ];
+
+        function showPage(page) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page-' + page).classList.remove('hidden');
+            toggleSidebar();
+            if (page === 'students') renderStudents();
+            else if (page === 'assignments') renderAssignments();
+            else if (page === 'messages') { populateStudentSelect(); loadStudentConversation(); }
+            else if (page === 'grades') renderGrades();
+            else if (page === 'attendance') { const d = new Date(); document.getElementById('attDate').value = d.toISOString().split('T')[0]; renderAttendance(); }
+            else if (page === 'files') renderFiles();
+        }
+
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-xl shadow-lg z-5000 font-semibold';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        let currentDisplayDayIndex = new Date().getDay();
+
+        function renderTodaySchedule() {
+            const day = currentDisplayDayIndex;
+            const dayName = currentLang === 'en' ? dayNamesEn[day] : dayNames[day];
+            const schedule = teacherSchedule.find(s => s.day === day);
+            document.getElementById('todayName').textContent = dayName;
+            const today = new Date();
+            const diff = day - today.getDay();
+            const targetDate = new Date(today);
+            targetDate.setDate(today.getDate() + diff);
+            document.getElementById('todayDate').textContent = targetDate.toLocaleDateString(currentLang === 'en' ? 'en-US' : 'ar-SA', { day: 'numeric', month: 'long', year: 'numeric' });
+            const container = document.getElementById('todaySchedule');
+            if (!schedule || schedule.classes.every(c => c === '-')) {
+                container.innerHTML = '<div class="schedule-item"><p class="text-gray-500">' + tr('لا توجد حصص') + '</p></div>';
+                return;
+            }
+            container.innerHTML = schedule.periods.map((p, i) => `
+                <div class="schedule-item">
+                    <span class="time-badge">${p}</span>
+                    <div>
+                        <p class="font-semibold text-gray-800">${schedule.classes[i] !== '-' ? tr('الصف') + ' ' + schedule.classes[i] : 'فراغ'}</p>
+                        <p class="text-sm text-gray-500">${schedule.classes[i] !== '-' ? 'الرياضيات' : ''}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeScheduleDay(delta) {
+            let newDay = currentDisplayDayIndex + delta;
+            if (newDay < 0) newDay = 6;
+            else if (newDay > 6) newDay = 0;
+            if (newDay === 5 || newDay === 6) { showToast(tr('لا توجد حصص في عطلة نهاية الأسبوع')); return; }
+            currentDisplayDayIndex = newDay;
+            renderTodaySchedule();
+        }
+
+        function renderWeekTable() {
+            document.getElementById('weekTableBody').innerHTML = weekSchedule.map(row => `
+                <tr class="border-b border-gray-100">
+                    <td class="p-3 font-bold text-gray-600 text-sm">${row.period}</td>
+                    ${row.subjects.map(sub => `<td class="p-3 text-sm">${sub === 'الرياضيات' ? '<span class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-full text-xs font-semibold">' + sub + '</span>' : '<span class="text-gray-300">-</span>'}</td>`).join('')}
+                </tr>
+            `).join('');
+        }
+
+        function renderStudents() {
+            const search = document.getElementById('studentSearch').value;
+            const classF = document.getElementById('classFilter').value;
+            let filtered = students;
+            if (search) filtered = filtered.filter(s => s.name.includes(search));
+            if (classF !== 'all') filtered = filtered.filter(s => s.class === classF);
+            const container = document.getElementById('studentsList');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500"><i class="fas fa-search text-4xl mb-3"></i><p>' + tr('لا يوجد طلاب') + '</p></div>';
+                return;
+            }
+            container.innerHTML = filtered.map(s => `
+                <div class="student-row flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-sm font-bold">${s.avatar}</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-gray-800">${s.name}</p>
+                        <p class="text-xs text-gray-500">${tr('الصف')} ${s.class}</p>
+                    </div>
+                    <div class="text-center px-3">
+                        <p class="font-bold ${s.attendance > 2 ? 'text-red-500' : 'text-green-500'}">${s.attendance}</p>
+                        <p class="text-xs text-gray-500">${tr('غياب')}</p>
+                    </div>
+                    <button onclick="showStudentMsg('${s.name}')" class="p-2 text-teal-500 hover:bg-teal-50 rounded-xl transition-colors"><i class="fas fa-comment"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function filterStudents() { renderStudents(); }
+
+        function showStudentMsg(name) {
+            document.getElementById('msgStudentSelect').value = name;
+            showPage('messages');
+        }
+
+        function renderAssignments() {
+            const container = document.getElementById('assignmentsList');
+            if (assignments.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500"><i class="fas fa-file-alt text-4xl mb-3"></i><p>' + tr('لا توجد واجبات') + '</p></div>';
+                return;
+            }
+            container.innerHTML = assignments.map(a => `
+                <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                    <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center"><i class="fas fa-file-alt text-orange-600"></i></div>
+                    <div class="flex-1">
+                        <p class="font-semibold text-gray-800">${a.title}</p>
+                        <p class="text-xs text-gray-500">${a.subject} - ${tr('الصف')} ${a.class}${a.deadline ? ' - ' + tr('تسليم') + ': ' + a.deadline : ''}</p>
+                    </div>
+                    <span class="text-xs text-gray-400">${a.date}</span>
+                </div>
+            `).join('');
+        }
+
+        function showAddAssignment() {
+            const form = document.getElementById('addAssignmentForm');
+            form.classList.toggle('hidden');
+        }
+
+        function addAssignment() {
+            const subject = document.getElementById('assignSubject').value;
+            const cls = document.getElementById('assignClass').value;
+            const title = document.getElementById('assignTitle').value;
+            const desc = document.getElementById('assignDesc').value;
+            const deadline = document.getElementById('assignDeadline').value;
+            const fi = document.getElementById('assignFile');
+            const fn = fi.files[0] ? fi.files[0].name : '';
+            if (!title.trim()) { showToast(tr('الرجاء إدخال عنوان الواجب')); return; }
+            assignments.unshift({ id: Date.now(), subject, title, desc, class: cls, deadline, file: fn, date: new Date().toLocaleDateString(currentLang === 'en' ? 'en-US' : 'ar-SA', { day: 'numeric', month: 'long' }) });
+            document.getElementById('assignTitle').value = '';
+            document.getElementById('assignDesc').value = '';
+            document.getElementById('assignDeadline').value = '';
+            fi.value = '';
+            document.getElementById('assignFileName').textContent = '';
+            document.getElementById('addAssignmentForm').classList.add('hidden');
+            renderAssignments();
+            renderRecentAssignments();
+            showToast(tr('تم نشر الواجب بنجاح!'));
+        }
+
+        function renderRecentAssignments() {
+            const container = document.getElementById('recentAssignments');
+            const recent = assignments.slice(0, 4);
+            if (recent.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500"><p>' + tr('لا توجد واجبات') + '</p></div>';
+                return;
+            }
+            container.innerHTML = recent.map(a => `
+                <div class="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-xl transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center"><i class="fas fa-file-alt text-orange-600"></i></div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-gray-800">${a.title}</p>
+                        <p class="text-xs text-gray-500">${tr('الصف')} ${a.class} - ${a.date}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function populateStudentSelect() {
+            const sel = document.getElementById('msgStudentSelect');
+            const current = sel.value;
+            const names = [...new Set(students.map(s => s.name))];
+            sel.innerHTML = '<option value="">' + tr('اختر الطالب...') + '</option>' + names.map(n => `<option value="${n}" ${n === current ? 'selected' : ''}>${n}</option>`).join('');
+        }
+
+        function loadStudentConversation() {
+            const student = document.getElementById('msgStudentSelect').value;
+            const container = document.getElementById('conversationList');
+            if (!student) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500"><i class="fas fa-comment-dots text-4xl mb-3"></i><p>' + tr('اختر طالباً لعرض المحادثة') + '</p></div>';
+                return;
+            }
+            const conv = teacherMessages.filter(m => m.student === student);
+            if (conv.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500"><i class="fas fa-inbox text-4xl mb-3"></i><p>' + tr('لا توجد رسائل سابقة') + '</p></div>';
+                return;
+            }
+            container.innerHTML = conv.map(m => `
+                <div class="flex ${m.direction === 'sent' ? 'justify-start' : 'justify-end'}">
+                    <div class="msg-bubble ${m.direction === 'sent' ? 'msg-sent' : 'msg-received'}">
+                        <p class="text-sm">${m.text}</p>
+                        <p class="text-xs mt-1 ${m.direction === 'sent' ? 'text-blue-200' : 'text-gray-400'}">${m.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function sendStudentMessage(event) {
+            event.preventDefault();
+            const student = document.getElementById('msgStudentSelect').value;
+            const text = document.getElementById('msgText').value;
+            if (!student) { showToast(tr('الرجاء اختيار الطالب')); return; }
+            if (!text.trim()) { showToast(tr('الرجاء كتابة رسالة')); return; }
+            teacherMessages.push({ id: Date.now(), student, text, time: new Date().toLocaleTimeString(currentLang === 'en' ? 'en-US' : 'ar-SA', { hour: '2-digit', minute: '2-digit' }), direction: 'sent' });
+            document.getElementById('msgText').value = '';
+            loadStudentConversation();
+            showToast(tr('تم إرسال الرسالة إلى') + ' ' + student);
+        }
+
+        function showWeekModal() { document.getElementById('weekModal').classList.add('active'); renderWeekTable(); }
+        function closeWeekModal() { document.getElementById('weekModal').classList.remove('active'); }
+
+        function showNotificationsModal() {
+            document.getElementById('notifModal').classList.add('active');
+            document.getElementById('fullNotifList').innerHTML = notifications.map(n => `
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-gray-50 hover:bg-gray-100 transition-colors">
+                    <div class="w-10 h-10 rounded-full ${n.bg} flex items-center justify-center shrink-0"><i class="fas ${n.icon} ${n.color}"></i></div>
+                    <div class="flex-1"><p class="text-sm font-semibold text-gray-800">${n.title}</p><p class="text-xs text-gray-500">${n.desc}</p></div>
+                    <span class="text-xs text-gray-400">${n.time}</span>
+                </div>
+            `).join('');
+        }
+        function closeNotificationsModal() { document.getElementById('notifModal').classList.remove('active'); }
+
+        // الدرجات
+        const gradePeriods = [
+            { key: 'firstMonth', label: 'امتحان شهر أول', total: 100 },
+            { key: 'secondMonth', label: 'امتحان شهر ثاني', total: 100 },
+            { key: 'midYear', label: 'امتحان نصف السنة', total: 100 },
+            { key: 'thirdMonth', label: 'امتحان شهر أول (ثاني)', total: 100 },
+            { key: 'fourthMonth', label: 'امتحان شهر ثاني (ثاني)', total: 100 },
+            { key: 'finalExam', label: 'امتحان نهاية السنة', total: 100 },
+        ];
+
+        let gradeData = {};
+        [teacherInfo.subject].forEach(sub => {
+            gradeData[sub] = {};
+            students.forEach(s => {
+                gradeData[sub][s.id] = {};
+                gradePeriods.forEach(p => { gradeData[sub][s.id][p.key] = Math.floor(Math.random() * 30) + 60; });
+            });
+        });
+
+        function renderGrades() {
+            const subject = document.getElementById('gradeSubject').value;
+            const classF = document.getElementById('gradeClass').value;
+            let filtered = students;
+            if (classF !== 'all') filtered = filtered.filter(s => s.class === classF);
+            const container = document.getElementById('gradesList');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500"><i class="fas fa-star text-4xl mb-3"></i><p>' + tr('لا يوجد طلاب') + '</p></div>';
+                return;
+            }
+            const data = gradeData[subject] || {};
+            container.innerHTML = `
+                <table class="w-full text-right border-collapse min-w-[900px]">
+                    <thead>
+                        <tr class="border-b-2 border-gray-200 bg-gray-50">
+                            <th class="p-2 text-gray-600 font-semibold text-sm sticky right-0 bg-gray-50">${tr('الطالب')}</th>
+                            <th class="p-2 text-gray-600 font-semibold text-sm">${tr('الصف')}</th>
+                            ${gradePeriods.map(p => `<th class="p-2 text-gray-600 font-semibold text-xs text-center" title="${tr(p.label)}">${tr(p.label)}<br><span class="text-gray-400 font-normal">/${p.total}</span></th>`).join('')}
+                            <th class="p-2 text-gray-600 font-semibold text-sm"></th>
+                        </tr>
+                    </thead>
+                    <tbody>${filtered.map(s => {
+                        const sd = data[s.id] || {};
+                        return `
+                        <tr class="border-b border-gray-100 hover:bg-purple-50 transition-colors">
+                            <td class="p-2 sticky right-0 bg-white hover:bg-purple-50"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-xs font-bold">${s.avatar}</div><span class="font-semibold text-gray-800 text-sm">${s.name}</span></div></td>
+                            <td class="p-2 text-gray-500 text-xs">${s.class}</td>
+                            ${gradePeriods.map(p => {
+                                const val = sd[p.key] || 0;
+                                return `<td class="p-1 text-center"><input type="number" id="grade-${subject}-${p.key}-${s.id}" value="${val}" min="0" max="${p.total}" class="w-16 px-2 py-1.5 border border-gray-200 rounded-lg focus:outline-none focus:border-purple-500 text-center text-sm"></td>`;
+                            }).join('')}
+                            <td class="p-2 text-center"><button onclick="saveGrade(${s.id}, '${subject}')" class="px-3 py-1.5 bg-purple-500 text-white font-semibold rounded-lg hover:bg-purple-600 transition-all text-xs"><i class="fas fa-save ml-1"></i>${tr('حفظ')}</button></td>
+                        </tr>`;
+                    }).join('')}</tbody>
+                </table>
+            `;
+        }
+
+        function saveGrade(id, subject) {
+            const data = gradeData[subject] || {};
+            let anyError = false;
+            gradePeriods.forEach(p => {
+                const inp = document.getElementById('grade-' + subject + '-' + p.key + '-' + id);
+                if (inp) {
+                    const val = parseInt(inp.value);
+                    if (!isNaN(val) && val >= 0 && val <= p.total) {
+                        if (!data[id]) data[id] = {};
+                        data[id][p.key] = val;
+                    } else { anyError = true; }
+                }
+            });
+            if (anyError) showToast(tr('بعض القيم غير صحيحة (تأكد من الدرجات)'));
+            else { const s = students.find(st => st.id === id); showToast(tr('تم حفظ درجات') + ' ' + s.name + ' في ' + subject); }
+        }
+
+        // الغياب
+        function renderAttendance() {
+            const subject = document.getElementById('attSubject').value;
+            const classId = document.getElementById('attClass').value;
+            const date = document.getElementById('attDate').value;
+            if (!date) return;
+            const records = getAttendance(subject, classId, date);
+            const classStudents = students.filter(s => s.class === classId);
+            const container = document.getElementById('attendanceList');
+            if (classStudents.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500"><i class="fas fa-users text-4xl mb-3"></i><p>' + tr('لا يوجد طلاب') + '</p></div>';
+                return;
+            }
+            container.innerHTML = `
+                <div class="text-sm text-gray-500 mb-3">${tr('المادة:')} ${subject} | ${tr('التاريخ:')} ${date}</div>
+                ${classStudents.map(s => `
+                <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-sm font-bold">${s.avatar}</div>
+                    <div class="flex-1"><p class="font-semibold text-gray-800">${s.name}</p></div>
+                    <button onclick="toggleAtt(${s.id}, '${subject}', '${classId}', '${date}')" class="px-5 py-2 rounded-xl font-semibold text-sm transition-all ${records[s.id] ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}">${records[s.id] ? tr('حاضر') : tr('غائب')}</button>
+                </div>
+            `).join('')}`;
+        }
+
+        function toggleAtt(id, subject, classId, date) {
+            attendanceData[subject][classId][date][id] = !attendanceData[subject][classId][date][id];
+            renderAttendance();
+        }
+
+        function saveAttendance() {
+            const subject = document.getElementById('attSubject').value;
+            const classId = document.getElementById('attClass').value;
+            const date = document.getElementById('attDate').value;
+            showToast(tr('تم حفظ غياب') + ' ' + subject + ' ' + tr('الصف') + ' ' + classId + ' ' + tr('التاريخ:') + ' ' + date);
+        }
+
+        // الملفات
+        function toggleUploadFile() {
+            document.getElementById('uploadFileForm').classList.toggle('hidden');
+        }
+
+        function renderFiles() {
+            const container = document.getElementById('filesList');
+            if (teacherFiles.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-gray-500"><i class="fas fa-folder-open text-4xl mb-3"></i><p>' + tr('لا توجد ملفات') + '</p></div>';
+                return;
+            }
+            const grouped = {};
+            teacherFiles.forEach(f => {
+                const key = f.subject + ' - ' + f.class;
+                if (!grouped[key]) grouped[key] = [];
+                grouped[key].push(f);
+            });
+            container.innerHTML = Object.entries(grouped).map(([key, files]) => `
+                <div class="mb-4">
+                    <h4 class="font-bold text-gray-700 mb-2 flex items-center gap-2"><i class="fas fa-folder text-cyan-500"></i>${key}</h4>
+                    ${files.map(f => `
+                        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl mb-2 hover:bg-gray-100 transition-colors cursor-pointer" onclick="showToast(tr('جاري تحميل') + ' ${f.file}...')">
+                            <i class="fas fa-file-pdf text-red-500"></i>
+                            <span class="text-sm text-gray-700 font-medium flex-1">${f.title}</span>
+                            <span class="text-xs text-gray-400">${f.file}</span>
+                            <button onclick="event.stopPropagation(); deleteFile(${f.id})" class="text-gray-400 hover:text-red-500 p-1"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function uploadFile() {
+            const subject = document.getElementById('fileSubject').value;
+            const cls = document.getElementById('fileClass').value;
+            const title = document.getElementById('fileTitle').value;
+            const fi = document.getElementById('fileUpload');
+            const fn = fi.files[0] ? fi.files[0].name : 'ملف.pdf';
+            if (!title.trim()) { showToast(tr('الرجاء إدخال اسم الملف')); return; }
+            teacherFiles.push({ id: Date.now(), subject, class: cls, title, file: fn });
+            document.getElementById('fileTitle').value = '';
+            fi.value = '';
+            document.getElementById('uploadFileName').textContent = '';
+            document.getElementById('uploadFileForm').classList.add('hidden');
+            renderFiles();
+            showToast(tr('تم رفع الملف بنجاح!'));
+        }
+
+        function deleteFile(id) {
+            teacherFiles = teacherFiles.filter(f => f.id !== id);
+            renderFiles();
+            showToast(tr('تم حذف الملف'));
+        }
+
+        // الإشعار الجماعي
+        function showBulkNotifModal() { document.getElementById('bulkNotifModal').classList.add('active'); }
+        function closeBulkNotifModal() { document.getElementById('bulkNotifModal').classList.remove('active'); }
+
+        function sendBulkNotification() {
+            const cls = document.getElementById('bulkNotifClass').value;
+            const title = document.getElementById('bulkNotifTitle').value;
+            const desc = document.getElementById('bulkNotifDesc').value;
+            if (!title.trim() || !desc.trim()) { showToast(tr('الرجاء ملء جميع الحقول')); return; }
+            const label = cls === 'all' ? tr('جميع الصفوف') : tr('الصف') + ' ' + cls;
+            notifications.unshift({ title, desc: desc + ' (' + label + ')', time: 'الآن', icon: 'fa-bullhorn', color: 'text-yellow-600', bg: 'bg-yellow-100' });
+            document.getElementById('bulkNotifTitle').value = '';
+            document.getElementById('bulkNotifDesc').value = '';
+            closeBulkNotifModal();
+            document.getElementById('fullNotifList').innerHTML = notifications.map(n => `
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-gray-50 hover:bg-gray-100 transition-colors">
+                    <div class="w-10 h-10 rounded-full ${n.bg} flex items-center justify-center shrink-0"><i class="fas ${n.icon} ${n.color}"></i></div>
+                    <div class="flex-1"><p class="text-sm font-semibold text-gray-800">${n.title}</p><p class="text-xs text-gray-500">${n.desc}</p></div>
+                    <span class="text-xs text-gray-400">${n.time}</span>
+                </div>
+            `).join('');
+            showToast(tr('تم إرسال الإشعار إلى') + ' ' + label);
+        }
+
+        function showSettingsModal() { document.getElementById('settingsModal').classList.add('active'); }
+        function closeSettingsModal() { document.getElementById('settingsModal').classList.remove('active'); }
+
+        function changePassword(event) {
+            event.preventDefault();
+            const newPass = document.getElementById('newPass').value;
+            const confirm = document.getElementById('confirmPass').value;
+            if (newPass !== confirm) { showToast(tr('كلمة المرور الجديدة غير متطابقة')); return; }
+            if (newPass.length < 6) { showToast(tr('كلمة المرور يجب أن تكون 6 أحرف على الأقل')); return; }
+            showToast(tr('تم تغيير كلمة المرور بنجاح!'));
+            document.getElementById('currentPass').value = '';
+            document.getElementById('newPass').value = '';
+            document.getElementById('confirmPass').value = '';
+        }
+
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeLight').classList.remove('border-blue-500');
+                document.getElementById('themeDark').classList.add('border-blue-500');
+                showToast(tr('تم تطبيق الثيم الداكن'));
+            } else {
+                document.body.classList.remove('dark-mode');
+                document.getElementById('themeDark').classList.remove('border-blue-500');
+                document.getElementById('themeLight').classList.add('border-blue-500');
+                showToast(tr('تم تطبيق الثيم الفاتح'));
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            if (lang === 'en') {
+                document.documentElement.lang = 'en';
+                document.documentElement.dir = 'ltr';
+                document.getElementById('langAr').classList.remove('border-green-500');
+                document.getElementById('langEn').classList.add('border-green-500');
+                document.title = 'Smart Education Lighthouse - Teacher';
+                applyTranslation('en');
+                showToast('Language changed to English');
+            } else {
+                document.documentElement.lang = 'ar';
+                document.documentElement.dir = 'rtl';
+                document.getElementById('langEn').classList.remove('border-green-500');
+                document.getElementById('langAr').classList.add('border-green-500');
+                document.title = 'منارة التعليم الذكي - الأستاذ';
+                applyTranslation('ar');
+                showToast('تم تغيير اللغة إلى العربية');
+            }
+            const page = document.querySelector('.page-content:not(.hidden)');
+            if (page) { const id = page.id.replace('page-', ''); if (typeof window['render' + id.charAt(0).toUpperCase() + id.slice(1)] === 'function') { window['render' + id.charAt(0).toUpperCase() + id.slice(1)](); } }
+            renderTodaySchedule();
+            renderRecentAssignments();
+            renderWeekTable();
+            if (document.getElementById('notifModal').classList.contains('active')) showNotificationsModal();
+        }
+
+        function applyTranslation(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (lang === 'ar') el.textContent = key;
+                else if (trEn[key]) el.textContent = trEn[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                el.placeholder = lang === 'ar' ? key : (trEn[key] || key);
+            });
+            document.querySelectorAll('[data-i18n-option]').forEach(el => {
+                const key = el.getAttribute('data-i18n-option');
+                if (lang === 'ar') el.textContent = key;
+                else if (trEn[key]) el.textContent = trEn[key];
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const fi = document.getElementById('assignFile');
+            if (fi) {
+                fi.addEventListener('change', function() {
+                    document.getElementById('assignFileName').textContent = this.files[0] ? this.files[0].name : '';
+                });
+            }
+            const uf = document.getElementById('fileUpload');
+            if (uf) {
+                uf.addEventListener('change', function() {
+                    document.getElementById('uploadFileName').textContent = this.files[0] ? this.files[0].name : '';
+                });
+            }
+        });
+
+        populateTeacherSubjects();
+        renderTodaySchedule();
+        renderRecentAssignments();
+    </script>
+</body>
+</html>
